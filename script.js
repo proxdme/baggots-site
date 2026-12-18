@@ -538,3 +538,10 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
 
 setLanguage(detectInitialLanguage(), false);
 startHeroCarousel();
+
+// Seasonal artwork accessibility labels.
+(function () {
+  const update = () => document.querySelectorAll("[data-newyear-alt]").forEach(img => { img.alt = document.documentElement.lang === "en" ? "baggots — Happy New Year 2027" : "baggots — С Новым годом 2027"; });
+  update();
+  new MutationObserver(update).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
+})();

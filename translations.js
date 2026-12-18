@@ -20,10 +20,11 @@ window.BAGGOTS_I18N = {
       rightP1: "Яркие цвета, принты, нашивки и странные — в хорошем смысле — детали. Мы не гонимся за идеалом: делаем сумки, которые хочется носить и которые выделяют вас из стада.",
       rightP2: "Поэтому baggots не выглядят как бездушный поток с конвейера — у каждой сумки свой вайб и своё настроение."
     },
-    anniversary: {
-      kicker: "5 лет вместе",
-      title: "1 ноября baggots исполняется 5 лет",
-      text: "В 2021 году всё начиналось с идеи делать вещи с характером. К 2026-му у нас уже есть сумки, Goat Lab, новые города на карте и целая маленькая козлиная вселенная. В ноябре отмечаем первый большой юбилей — без лишнего официоза, но с салютом."
+    newyear: {
+      label: "Новый год 2027 — baggots",
+      kicker: "Зимний сезон",
+      title: "В Новый год с характером!",
+      text: "Пусть 2027 год принесёт новые маршруты, хорошие встречи и приключения. А всё самое нужное пусть помещается в любимую сумку. Козлик уже надел шапку и готов к выходу!",
     },
     travel: {
       label: "Где уже гуляют baggots",
@@ -50,6 +51,11 @@ window.BAGGOTS_I18N = {
       title: "Новости",
       intro: "Короткие новости бренда. Новые записи добавляются сверху, старые остаются внутри блока.",
       aria: "Новости baggots",
+      newyearTag: "2027",
+      newyearTitle: "baggots готовится к Новому году",
+      newyearP1: "После пятилетнего юбилея козлик решил не убирать праздничные украшения, а просто сменить гардероб. Теперь на сайте снег, ёлки, звёзды и новогодние салюты.",
+      newyearP2: "В 2027 год отправляемся с новыми идеями, экспериментами Goat Lab и неизменной любовью к вещам с характером.",
+      newyearP3: "Желаем всем новых приключений, тёплых встреч и поменьше потерянных ключей. С наступающим!",
       anniversaryTag: "5 лет",
       anniversaryTitle: "baggots готовится отметить 5-летие",
       anniversaryP1: "1 ноября 2026 года baggots исполняется пять лет. Небольшой повод вспомнить, сколько странных тканей, молний, прототипов и хороших идей успело пройти через наши руки с 2021 года.",
@@ -139,10 +145,11 @@ window.BAGGOTS_I18N = {
       rightP1: "Bright colours, prints, patches and details that are weird in the best possible way. We are not chasing sterile perfection; we make bags people actually want to wear — and that help them stand out from the herd.",
       rightP2: "That is why baggots never look like anonymous conveyor-belt products. Every bag has its own vibe and mood."
     },
-    anniversary: {
-      kicker: "5 years together",
-      title: "baggots turns 5 on November 1",
-      text: "It started in 2021 with a simple idea: make things with character. By 2026 we have bags, Goat Lab, new cities on the map and a small goat-powered universe of our own. This November we celebrate the first big anniversary — no stiff ceremony, but definitely some fireworks."
+    newyear: {
+      label: "Happy New Year 2027 — baggots",
+      kicker: "Winter season",
+      title: "Into the New Year with character!",
+      text: "Here’s to new routes, good company and fresh adventures in 2027. May all your essentials fit in your favourite bag. Our goat has already put on its hat and is ready to go!",
     },
     travel: {
       label: "Where baggots are already roaming",
@@ -169,6 +176,11 @@ window.BAGGOTS_I18N = {
       title: "News",
       intro: "Short updates from the brand. New stories go on top; the older ones stay inside the scroll.",
       aria: "baggots news",
+      newyearTag: "2027",
+      newyearTitle: "baggots is getting ready for the New Year",
+      newyearP1: "After our fifth anniversary, the goat decided to keep the decorations and simply change outfits. The site now has snow, fir trees, stars and festive fireworks.",
+      newyearP2: "We are heading into 2027 with fresh ideas, Goat Lab experiments and our usual love of things with character.",
+      newyearP3: "Here’s to new adventures, warm reunions and fewer missing keys. Happy New Year!",
       anniversaryTag: "5 years",
       anniversaryTitle: "baggots is getting ready to turn 5",
       anniversaryP1: "On November 1, 2026, baggots turns five. A good excuse to look back at how many strange fabrics, zippers, prototypes and genuinely good ideas have passed through our hands since 2021.",
