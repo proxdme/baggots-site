@@ -1,3 +1,4 @@
+const optimizedImageSets = {"images/baggie-logo-concept.webp": "images/baggie-logo-concept-640w.webp 640w, images/baggie-logo-concept-1000w.webp 1000w, images/baggie-logo-concept.webp 1536w", "images/blue-canarinho-1.webp": "images/blue-canarinho-1-640w.webp 640w, images/blue-canarinho-1-1000w.webp 1000w, images/blue-canarinho-1.webp 2048w", "images/newyear-badge.webp": "images/newyear-badge-640w.webp 640w, images/newyear-badge-1000w.webp 1000w, images/newyear-badge.webp 1254w", "images/newyear-banner.webp": "images/newyear-banner-640w.webp 640w, images/newyear-banner-1000w.webp 1000w, images/newyear-banner.webp 1600w", "images/newyear-fireworks.webp": "images/newyear-fireworks-640w.webp 640w, images/newyear-fireworks-1000w.webp 1000w, images/newyear-fireworks.webp 1254w", "images/newyear-frame.webp": "images/newyear-frame-640w.webp 640w, images/newyear-frame-1000w.webp 1000w, images/newyear-frame.webp 1448w", "images/snake-bite-1.webp": "images/snake-bite-1-640w.webp 640w, images/snake-bite-1-1000w.webp 1000w, images/snake-bite-1.webp 2048w", "images/snake-bite-2.webp": "images/snake-bite-2-640w.webp 640w, images/snake-bite-2-1000w.webp 1000w, images/snake-bite-2.webp 2047w", "images/swiss-shadow-1.webp": "images/swiss-shadow-1-640w.webp 640w, images/swiss-shadow-1-1000w.webp 1000w, images/swiss-shadow-1.webp 2048w", "images/world-map-presence.webp": "images/world-map-presence-640w.webp 640w, images/world-map-presence-1000w.webp 1000w, images/world-map-presence.webp 1600w"};
 const contacts = {
   vk: "https://vk.com/baggots",
   instagram: "https://www.instagram.com/baggots_shop/",
@@ -200,7 +201,7 @@ const labItems = [
       materials: "snake-effect printed textile, zippers, webbing and hardware",
       size: "prototype dimensions to be confirmed"
     },
-    photos: ["images/snake-bite-1.png", "images/snake-bite-2.png"]
+    photos: ["images/snake-bite-1.webp", "images/snake-bite-2.webp"]
   },
   {
     id: "blue-canarinho", title: "Blue Canarinho",
@@ -218,7 +219,7 @@ const labItems = [
       materials: "football-print textile, webbing, zippers and hardware",
       size: "prototype dimensions to be confirmed"
     },
-    photos: ["images/blue-canarinho-1.jpg"]
+    photos: ["images/blue-canarinho-1.webp"]
   },
   {
     id: "swiss-shadow", title: "Swiss Shadow",
@@ -236,7 +237,7 @@ const labItems = [
       materials: "black textile, webbing, zippers and hardware",
       size: "prototype dimensions to be confirmed"
     },
-    photos: ["images/swiss-shadow-1.jpg"]
+    photos: ["images/swiss-shadow-1.webp"]
   },
   {
     id: "baggie-line", title: "baggie",
@@ -254,7 +255,7 @@ const labItems = [
       materials: "line concept: wallets, cosmetic pouches, small accessories",
       size: "small format, details to be confirmed"
     },
-    photos: ["images/baggie-logo-concept.png"]
+    photos: ["images/baggie-logo-concept.webp"]
   }
 ];
 
@@ -374,7 +375,7 @@ function populateModal(itemSource) {
 
   modalThumbs.innerHTML = itemSource.photos.map((photo, index) => `
     <button class="thumb ${index === 0 ? "active" : ""}" type="button" data-photo="${photo}" aria-label="${dictionary.modal.photo} ${index + 1}">
-      <img src="${photo}" alt="${itemSource.title}, ${dictionary.modal.photo.toLowerCase()} ${index + 1}" loading="lazy" decoding="async" />
+      <img src="${photo}" ${optimizedImageSets[photo] ? `srcset="${optimizedImageSets[photo]}" sizes="100px"` : ""} alt="${itemSource.title}, ${dictionary.modal.photo.toLowerCase()} ${index + 1}" loading="lazy" decoding="async" />
     </button>
   `).join("");
 }
@@ -421,12 +422,25 @@ function startHeroCarousel() {
     ...labItems.flatMap((item) => item.photos.map((photo, index) => ({ src: photo, title: index === 0 ? item.title : `${item.title} ${index + 1}` })))
   ];
   let current = 0;
+  let heroVisible = true;
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; });
+    observer.observe(heroCarouselImage);
+  }
 
   setInterval(() => {
+    if (!heroVisible || document.hidden) return;
     current = (current + 1) % gallery.length;
     heroCarouselImage.classList.add("is-fading");
     setTimeout(() => {
-      heroCarouselImage.src = gallery[current].src;
+      const nextSrc = gallery[current].src;
+      heroCarouselImage.removeAttribute("srcset");
+      heroCarouselImage.removeAttribute("sizes");
+      if (optimizedImageSets[nextSrc]) {
+        heroCarouselImage.sizes = "(max-width: 760px) 90vw, 550px";
+        heroCarouselImage.srcset = optimizedImageSets[nextSrc];
+      }
+      heroCarouselImage.src = nextSrc;
       heroCarouselImage.alt = currentLanguage === "ru"
         ? `Поясная сумка baggots ${gallery[current].title}`
         : `baggots belt bag ${gallery[current].title}`;

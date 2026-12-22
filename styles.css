@@ -35,7 +35,7 @@ img { max-width: 100%; display: block; }
   pointer-events: none;
   z-index: 0;
 
-  background-image: url("images/world-map-presence.png");
+  background-image: url("images/world-map-presence.webp");
   background-repeat: no-repeat;
   background-position: center 140px;
   background-size: min(1100px, 90vw);
@@ -1017,7 +1017,7 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image: url("images/world-map-presence.png");
+  background-image: url("images/world-map-presence.webp");
   background-repeat: no-repeat;
   background-position: center clamp(92px, 11vw, 136px);
   background-size: min(1240px, 98vw) auto;
@@ -1830,3 +1830,8 @@ html:not(.no-js) [data-reveal].is-visible {
   }
 }
 
+
+/* Performance update: preserve intrinsic aspect ratios of seasonal graphics. */
+.newyear-badge, .newyear-fireworks { height: auto; }
+
+@media (max-width: 760px) { .site-world-map { background-image: url("images/world-map-presence-1000w.webp"); } }
