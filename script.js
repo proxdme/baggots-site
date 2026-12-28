@@ -263,6 +263,11 @@ const lab = labItems[0];
 
 let currentLanguage = "ru";
 let currentOpenItem = null;
+let currentPhotoIndex = 0;
+let modalReturnFocus = null;
+let previousModalOverflow = "";
+let heroCurrentItem = bags[0];
+let heroCurrentPhotoIndex = 0;
 
 const bagsGrid = document.querySelector("#bagsGrid");
 const modal = document.querySelector("#bagModal");
@@ -283,7 +288,8 @@ function getNested(object, path) {
 }
 
 function detectInitialLanguage() {
-  const saved = localStorage.getItem("baggots-language");
+  let saved;
+  try { saved = localStorage.getItem("baggots-language"); } catch {}
   if (saved === "ru" || saved === "en") return saved;
   const browserLanguage = (navigator.language || "en").toLowerCase();
   return browserLanguage.startsWith("ru") ? "ru" : "en";
@@ -325,6 +331,11 @@ function applyStaticTranslations() {
   document.querySelectorAll("[data-lang-card]").forEach((card) => {
     card.hidden = card.dataset.langCard !== currentLanguage;
   });
+  document.querySelectorAll("[data-photo-item]").forEach((img) => {
+    img.alt = photoAlt(img.dataset.photoItem);
+  });
+  document.querySelector('[data-use-case-id="london-mess-outdoor"]')?.setAttribute("aria-label", dictionary.quick.useLondon);
+  document.querySelector('[data-use-case-id="denim-pocket-outdoor"]')?.setAttribute("aria-label", dictionary.quick.useDenim);
 }
 
 function renderCards() {
@@ -335,13 +346,16 @@ function renderCards() {
     const item = translatedItem(bag);
     return `
       <article class="bag-card" data-bag-id="${bag.id}" tabindex="0" aria-label="${dictionary.modal.openCard} ${bag.title}">
-        <div class="bag-photo"><img src="${bag.photos[0]}" alt="${bag.title}" loading="lazy" decoding="async" /></div>
+        <div class="bag-photo"><img src="${bag.photos[0]}" alt="${photoAlt(bag)}" loading="lazy" decoding="async" /></div>
         <div class="bag-info">
           <div class="bag-row">
             <h3>${bag.title}</h3>
             <span class="status">${item.status}</span>
           </div>
           <p>${item.short}</p>
+          <div class="bag-cta-row">
+            <button type="button" class="btn primary" data-contact-source="card" data-model-id="${bag.id}" aria-label="${dictionary.quick.wantModel}${bag.title}">${dictionary.quick.want}</button>
+          </div>
         </div>
       </article>
     `;
@@ -360,7 +374,20 @@ function renderCards() {
   bagsGrid.innerHTML = bagCards + repairCard;
 }
 
-function populateModal(itemSource) {
+function setModalPhoto(itemSource, index) {
+  currentPhotoIndex = index;
+  const src = itemSource.photos[index];
+  modalMainPhoto.removeAttribute("srcset");
+  modalMainPhoto.removeAttribute("sizes");
+  if (optimizedImageSets[src]) {
+    modalMainPhoto.sizes = "(max-width: 900px) 90vw, 520px";
+    modalMainPhoto.srcset = optimizedImageSets[src];
+  }
+  modalMainPhoto.src = src;
+  modalMainPhoto.alt = photoAlt(itemSource, index, true);
+}
+
+function populateModal(itemSource, index = 0) {
   const item = translatedItem(itemSource);
   const dictionary = window.BAGGOTS_I18N[currentLanguage];
 
@@ -370,58 +397,72 @@ function populateModal(itemSource) {
   modalPrice.textContent = item.price;
   modalMaterials.textContent = item.materials;
   modalSize.textContent = item.size;
-  modalMainPhoto.src = itemSource.photos[0];
-  modalMainPhoto.alt = itemSource.title;
+  setModalPhoto(itemSource, index);
+  const cta = document.getElementById("modalContact");
+  const kind = labItems.includes(itemSource) ? (itemSource.id === "baggie-line" ? "concept" : "discuss") : "want";
+  cta.textContent = dictionary.quick[kind];
+  cta.setAttribute("aria-label", `${dictionary.quick[kind]}: ${itemSource.title}`);
 
   modalThumbs.innerHTML = itemSource.photos.map((photo, index) => `
-    <button class="thumb ${index === 0 ? "active" : ""}" type="button" data-photo="${photo}" aria-label="${dictionary.modal.photo} ${index + 1}">
-      <img src="${photo}" ${optimizedImageSets[photo] ? `srcset="${optimizedImageSets[photo]}" sizes="100px"` : ""} alt="${itemSource.title}, ${dictionary.modal.photo.toLowerCase()} ${index + 1}" loading="lazy" decoding="async" />
+    <button class="thumb ${index === currentPhotoIndex ? "active" : ""}" type="button" data-photo-index="${index}" aria-pressed="${index === currentPhotoIndex}" aria-label="${dictionary.modal.photo} ${index + 1}">
+      <img src="${photo}" ${optimizedImageSets[photo] ? `srcset="${optimizedImageSets[photo]}" sizes="100px"` : ""} alt="${photoAlt(itemSource, index, true)}" loading="lazy" decoding="async" />
     </button>
   `).join("");
 }
 
-function openBag(itemSource) {
-  if (!modal) return;
+function openBag(itemSource, opener) {
+  if (!modal || modal.classList.contains("open")) return;
+  modalReturnFocus = opener || document.activeElement;
+  previousModalOverflow = document.body.style.overflow;
   currentOpenItem = itemSource;
   populateModal(itemSource);
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+  document.body.classList.add("bag-modal-open");
+  closeModal.focus({preventScroll: true});
+  baggotsTrack("baggots_product_view", {model_id: itemSource.id, model: itemSource.title, source: labItems.includes(itemSource) ? "lab" : useCases.includes(itemSource) ? "use_cases" : "catalog"});
 }
 
 function hideModal() {
-  if (!modal) return;
+  if (!modal?.classList.contains("open") || contactDialog.open) return;
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
+  document.body.style.overflow = previousModalOverflow;
+  document.body.classList.remove("bag-modal-open");
   currentOpenItem = null;
+  if (modalReturnFocus?.isConnected) modalReturnFocus.focus({preventScroll: true});
+  modalReturnFocus = null;
 }
 
 function setLanguage(language, save = true) {
+  const previous = currentLanguage;
   currentLanguage = language === "ru" ? "ru" : "en";
-  if (save) localStorage.setItem("baggots-language", currentLanguage);
+  if (save) {
+    try { localStorage.setItem("baggots-language", currentLanguage); } catch {}
+  }
 
   applyStaticTranslations();
   renderCards();
 
   if (currentOpenItem && modal?.classList.contains("open")) {
-    populateModal(currentOpenItem);
+    populateModal(currentOpenItem, currentPhotoIndex);
   }
 
   if (heroCarouselImage) {
-    heroCarouselImage.alt = currentLanguage === "ru"
-      ? "Поясная сумка baggots"
-      : "baggots belt bag";
+    heroCarouselImage.alt = photoAlt(heroCurrentItem, heroCurrentPhotoIndex);
   }
+  if (save && previous !== currentLanguage) baggotsTrack("baggots_language_change", {previous_language: previous});
 }
 
 function startHeroCarousel() {
   if (!heroCarouselImage) return;
   const gallery = [
-    ...bags.map((bag) => ({ src: bag.photos[0], title: bag.title })),
-    ...labItems.flatMap((item) => item.photos.map((photo, index) => ({ src: photo, title: index === 0 ? item.title : `${item.title} ${index + 1}` })))
+    ...bags.map((bag) => ({ src: bag.photos[0], item: bag, index: 0 })),
+    ...labItems.flatMap((item) => item.photos.map((photo, index) => ({ src: photo, item, index })))
   ];
   let current = 0;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let heroVisible = true;
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; });
@@ -441,9 +482,9 @@ function startHeroCarousel() {
         heroCarouselImage.srcset = optimizedImageSets[nextSrc];
       }
       heroCarouselImage.src = nextSrc;
-      heroCarouselImage.alt = currentLanguage === "ru"
-        ? `Поясная сумка baggots ${gallery[current].title}`
-        : `baggots belt bag ${gallery[current].title}`;
+      heroCurrentItem = gallery[current].item;
+      heroCurrentPhotoIndex = gallery[current].index;
+      heroCarouselImage.alt = photoAlt(heroCurrentItem, heroCurrentPhotoIndex);
       heroCarouselImage.classList.remove("is-fading");
     }, 220);
   }, 3200);
@@ -455,40 +496,42 @@ document.querySelectorAll(".language-button").forEach((button) => {
 
 if (bagsGrid) {
   bagsGrid.addEventListener("click", (event) => {
+    if (event.target.closest("button")) return;
     const card = event.target.closest("[data-bag-id]");
     if (!card) return;
     const bag = bags.find((item) => item.id === card.dataset.bagId);
-    if (bag) openBag(bag);
+    if (bag) openBag(bag, card);
   });
 
   bagsGrid.addEventListener("keydown", (event) => {
+    if (event.target.closest("button")) return;
     if (event.key !== "Enter" && event.key !== " ") return;
     const card = event.target.closest("[data-bag-id]");
     if (!card) return;
     event.preventDefault();
     const bag = bags.find((item) => item.id === card.dataset.bagId);
-    if (bag) openBag(bag);
+    if (bag) openBag(bag, card);
   });
 }
 
 document.querySelectorAll("[data-use-case-id]").forEach((card) => {
   card.addEventListener("click", () => {
     const item = useCases.find((useCase) => useCase.id === card.dataset.useCaseId);
-    if (item) openBag(item);
+    if (item) openBag(item, card);
   });
 
   card.addEventListener("keydown", (event) => {
     if (event.key !== "Enter" && event.key !== " ") return;
     event.preventDefault();
     const item = useCases.find((useCase) => useCase.id === card.dataset.useCaseId);
-    if (item) openBag(item);
+    if (item) openBag(item, card);
   });
 });
 
 document.querySelectorAll("[data-lab-id]").forEach((card) => {
   const openLabItem = () => {
     const item = labItems.find((labItem) => labItem.id === card.dataset.labId);
-    if (item) openBag(item);
+    if (item) openBag(item, card);
   };
 
   card.addEventListener("click", openLabItem);
@@ -512,14 +555,25 @@ if (modalThumbs) {
   modalThumbs.addEventListener("click", (event) => {
     const thumb = event.target.closest(".thumb");
     if (!thumb) return;
-    modalMainPhoto.src = thumb.dataset.photo;
-    modalThumbs.querySelectorAll(".thumb").forEach((item) => item.classList.remove("active"));
-    thumb.classList.add("active");
+    if (!currentOpenItem) return;
+    setModalPhoto(currentOpenItem, Number(thumb.dataset.photoIndex));
+    modalThumbs.querySelectorAll(".thumb").forEach((item) => {
+      const active = item === thumb;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
   });
 }
 
 document.addEventListener("keydown", (event) => {
+  if (contactDialog.open || !modal?.classList.contains("open")) return;
   if (event.key === "Escape") hideModal();
+  if (event.key === "Tab") {
+    const controls = [...modal.querySelectorAll("button:not([disabled]), a[href]")].filter(el => el.getClientRects().length);
+    const first = controls[0], last = controls[controls.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  }
 });
 
 
@@ -537,7 +591,7 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
       observer.unobserve(entry.target);
     });
   }, {
-    threshold: 0.12,
+    threshold: 0.01,
     rootMargin: "0px 0px -8% 0px"
   });
 

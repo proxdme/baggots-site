@@ -1,0 +1,106 @@
+/* baggots — Quick Wins / 28.12.2026. Layered after the working site styles. */
+:root { --header-offset: 96px; }
+html { scroll-padding-top: var(--header-offset); }
+[data-seasonal][hidden], [hidden] { display: none !important; }
+html[data-seasonal="off"] [data-seasonal] { display: none !important; }
+html[data-seasonal="off"] .news-item--newyear::after { content: none; }
+
+.topbar { position: sticky; top: 0; }
+.topbar .nav-links a[aria-current="location"] { color: var(--blue); }
+.topbar .nav-links a[aria-current="location"]::after {
+  content: ""; height: 2px; position: absolute; bottom: -5px; inset-inline: 0;
+  background: currentColor; border-radius: 2px;
+}
+.topbar .nav-links a { position: relative; }
+@media (min-width: 900px) {
+  .topbar .nav { display: flex; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 12px 18px; min-height: 76px; padding: 10px 0; }
+  .topbar .brand-logo { width: min(225px, 22vw); max-height: 58px; }
+  .topbar .nav-links { flex: 1 1 auto; justify-content: center; flex-wrap: wrap; gap: 10px 15px; font-size: clamp(15px, 1.4vw, 18px); white-space: normal; line-height: 1.3; }
+  .topbar .language-switcher { margin-bottom: 0; }
+}
+@media (min-width: 900px) and (max-width: 1100px) {
+  .topbar .nav { display: grid; grid-template-columns: 1fr auto; gap: 10px 16px; }
+  .topbar .nav-links { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; gap: 10px 12px; }
+  .topbar .language-switcher { grid-row: 1; grid-column: 2; }
+}
+@media (max-width: 899px) {
+  :root { --header-offset: 80px; }
+  .topbar .baggots-menu-panel .nav-links a[aria-current="location"]::after { content: none; }
+}
+.btn, .back-to-top, .contact-dialog-close { font-family: inherit; }
+.btn:active, .back-to-top:active, .contact-dialog-close:active { transform: scale(.97); }
+.btn:focus-visible, .bag-card:focus-visible, .back-to-top:focus-visible, .contact-dialog-close:focus-visible,
+.topbar a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.bag-card:not(.bag-card--repair) { display: flex; flex-direction: column; }
+.bag-card:not(.bag-card--repair) .bag-info { display: flex; flex: 1; flex-direction: column; }
+.bag-cta-row { margin-top: auto; padding-top: 16px; }
+.bag-cta-row .btn { width: 100%; min-height: 46px; }
+.bag-cta-row .btn:hover, .contact-main-cta:hover, .modal-actions .btn.primary:hover { background: var(--blue); border-color: var(--blue); }
+.contact-options { gap: 12px; align-self: center; }
+.contact-main-cta { width: 100%; }
+.contact-social-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.social-link { flex: 1 1 auto; min-height: 44px; padding: 10px 13px; font-size: 15px; gap: 7px; }
+.social-icon { width: 20px; height: 20px; display: inline-grid; place-items: center; flex: none; font-size: 19px; line-height: 1; font-weight: 900; }
+
+.contact-dialog {
+  box-sizing: border-box; width: min(440px, calc(100% - 32px)); max-height: calc(100% - 32px);
+  margin: auto; padding: 0; color: var(--text); background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: 0 24px 70px rgba(30,30,30,.24); overflow: auto;
+  overscroll-behavior: contain;
+}
+.contact-dialog::backdrop { background: rgba(30,30,30,.45); backdrop-filter: blur(3px); }
+.contact-dialog[open] { animation: contact-in .2s ease-out; }
+@keyframes contact-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.contact-dialog-inner { padding: 28px; }
+.contact-dialog h2 { font-family: "Montserrat Alternates", "Nunito Sans", Arial, sans-serif; color: var(--blue); font-size: clamp(24px, 5vw, 32px); line-height: 1.15; letter-spacing: -.04em; margin: 0 42px 12px 0; }
+.contact-dialog p { margin: 0 0 18px; color: var(--muted); line-height: 1.5; }
+.contact-dialog-close { position: absolute; top: 14px; right: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--text); width: 42px; height: 42px; border-radius: 50%; font-size: 25px; line-height: 1; cursor: pointer; }
+.contact-dialog-links { display: grid; gap: 8px; }
+.contact-dialog-links .social-link { justify-content: flex-start; min-height: 48px; }
+.contact-dialog-links .social-link:hover { border-color: var(--blue); color: var(--blue); }
+.contact-model { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 16px; }
+#contactModel { flex: 1; font-weight: 900; color: var(--blue); overflow-wrap: anywhere; }
+#copyContactModel { font-size: 13px; min-height: 40px; padding: 8px 12px; }
+.contact-copy-status { flex: 1 0 100%; color: var(--muted); font-size: 13px; }
+.contact-copy-status:empty { display: none; }
+.contact-dialog-open { overflow: hidden; }
+
+.back-to-top { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 20; width: 46px; height: 46px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 24px; box-shadow: 0 4px 18px rgba(30,30,30,.12); cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+.back-to-top:hover { background: var(--text); color: var(--bg); }
+.baggots-menu-open .back-to-top, .contact-dialog-open .back-to-top { visibility: hidden; }
+
+@media (max-width: 760px) {
+  section { padding-block: 34px; }
+  .hero { padding-block: 28px 20px; gap: 22px; }
+  .section-head { gap: 8px; margin-bottom: 18px; }
+  .lead, .lang-card p, .about-card p, .news-item p, .modal-copy .description, .contact-panel p { line-height: 1.55; }
+  .bag-info p { line-height: 1.5; }
+  .bag-row { flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+  .contact-panel { padding: 22px; gap: 20px; }
+  .contact-panel h2 { font-size: clamp(32px, 8.5vw, 48px); line-height: 1.08; }
+  .contact-social-links { gap: 7px; }
+  .modal-inner { padding: 16px; gap: 16px; min-width: 0; }
+  .modal { padding: 10px; }
+  .modal-card { max-height: calc(100dvh - 20px); }
+  .main-modal-photo { min-height: 220px; max-height: 340px; }
+  .main-modal-photo img { max-height: 340px; }
+  .modal-copy h2 { font-size: clamp(30px, 8vw, 44px); overflow-wrap: anywhere; }
+  .modal-actions .btn { width: 100%; }
+  .spec span { min-width: 0; overflow-wrap: anywhere; }
+  .contact-dialog-inner { padding: 22px; }
+}
+@media (max-width: 380px) {
+  .contact-social-links .social-link { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .contact-dialog[open] { animation: none; }
+  .back-to-top, .btn { transition: none; }
+}
+.bag-modal-open .back-to-top { visibility: hidden; }
+/* Off-season restores the regular map even if the holiday image was replaced in GitHub. */
+html[data-seasonal="off"] .site-world-map { background-image: url("images/world-map-standard.webp"); }
+@media (max-width: 760px) {
+  html[data-seasonal="off"] .site-world-map { background-image: url("images/world-map-standard-1000w.webp"); }
+}

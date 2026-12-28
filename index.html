@@ -11,8 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@600;700;800;900&family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="mobile-menu.css" />
+  <script src="site-config.js"></script>
+  <link rel="stylesheet" href="quick-wins.css?v=20261228" />
 </head>
-<body>
+<body id="top">
   <div class="site-world-map" aria-hidden="true"></div>
 
   <header class="topbar">
@@ -38,34 +40,34 @@
     </div>
   </header>
 
-  <section class="newyear-strip" aria-label="Новый год 2027 — baggots" data-i18n-aria="newyear.label">
+  <section data-seasonal class="newyear-strip" aria-label="Новый год 2027 — baggots" data-i18n-aria="newyear.label">
     <div class="container newyear-strip-inner">
       <img src="images/newyear-banner.webp" alt="baggots — С Новым годом 2027" data-newyear-alt width="1600" height="533" decoding="async" loading="eager" srcset="images/newyear-banner-640w.webp 640w, images/newyear-banner-1000w.webp 1000w, images/newyear-banner.webp 1600w" sizes="(max-width: 1192px) calc(100vw - 32px), 1160px" />
     </div>
   </section>
 
-  <main id="top">
+  <main id="main-content">
     <section class="container hero">
       <div class="hero-copy">
         <h1 data-i18n-html="hero.title">Поясные сумки с <span>G.O.A.T</span> характером</h1>
         <p class="lead" data-i18n="hero.lead"></p>
         <div class="hero-actions">
           <a class="btn primary" href="#bags" data-i18n="hero.viewBags">Смотреть сумки</a>
-          <a class="btn red disabled" href="#contacts" aria-disabled="true" data-i18n="common.maxSoon">MAX скоро</a>
+          <span class="btn red disabled" aria-disabled="true" data-i18n="common.maxSoon">MAX скоро</span>
           <a class="btn ghost" href="https://vk.com/baggots" target="_blank" rel="noopener">VK</a>
         </div>
       </div>
 
       <div class="hero-card">
         <div class="hero-stage">
-          <img id="heroCarouselImage" src="images/red-zip-1.webp" alt="Поясная сумка baggots" fetchpriority="high" decoding="async" />
+          <img id="heroCarouselImage" src="images/red-zip-1.webp" alt="Поясная сумка baggots Red Zip — чёрная с красными молниями" fetchpriority="high" decoding="async" />
         </div>
         <div class="sticker" data-i18n="hero.sticker">Каждая сумка — отдельный шалун. Повторить можно настроение, но не копию.</div>
       </div>
     </section>
 
 
-    <section class="newyear-section" data-reveal>
+    <section data-seasonal class="newyear-section" data-reveal>
       <div class="container newyear-card">
         <img class="newyear-frame" src="images/newyear-frame.webp" alt="" aria-hidden="true" width="1448" height="1086" decoding="async" loading="lazy" srcset="images/newyear-frame-640w.webp 640w, images/newyear-frame-1000w.webp 1000w, images/newyear-frame.webp 1448w" sizes="(max-width: 1192px) 100vw, 1253px" />
         <img class="newyear-fireworks newyear-fireworks--left" src="images/newyear-fireworks.webp" alt="" aria-hidden="true" width="1254" height="1254" decoding="async" loading="lazy" srcset="images/newyear-fireworks-640w.webp 640w, images/newyear-fireworks-1000w.webp 1000w, images/newyear-fireworks.webp 1254w" sizes="(max-width: 760px) 60vw, 470px" />
@@ -312,7 +314,7 @@
         <div class="use-cases-grid use-cases-grid--compact">
           <article class="use-card use-card--feature" data-use-case-id="london-mess-outdoor" tabindex="0" aria-label="Открыть примеры использования London Mess">
             <div class="use-card__image">
-              <img src="images/outdoor/british-01.webp" alt="Поясная сумка baggots London Mess на человеке" loading="lazy" decoding="async">
+              <img src="images/outdoor/british-01.webp" alt="Поясная сумка baggots London Mess на человеке" data-photo-item="london-mess-outdoor" loading="lazy" decoding="async">
             </div>
             <div class="use-card__content">
               <h3>London Mess</h3>
@@ -322,7 +324,7 @@
 
           <article class="use-card use-card--feature" data-use-case-id="denim-pocket-outdoor" tabindex="0" aria-label="Открыть примеры использования Denim Pocket">
             <div class="use-card__image">
-              <img src="images/outdoor/denim-01.webp" alt="Джинсовая поясная сумка baggots на человеке" loading="lazy" decoding="async">
+              <img src="images/outdoor/denim-01.webp" alt="Джинсовая поясная сумка baggots на человеке" data-photo-item="denim-pocket-outdoor" loading="lazy" decoding="async">
             </div>
             <div class="use-card__content">
               <h3>Denim Pocket</h3>
@@ -373,7 +375,7 @@
               </div>
             </div>
             <div class="lab-visual lab-product-visual">
-              <img src="images/snake-bite-1.webp" alt="Snake Bite baggots prototype" width="2048" height="1901" decoding="async" loading="lazy" srcset="images/snake-bite-1-640w.webp 640w, images/snake-bite-1-1000w.webp 1000w, images/snake-bite-1.webp 2048w" sizes="(max-width: 760px) calc(100vw - 70px), (max-width: 1060px) 45vw, 330px" />
+              <img src="images/snake-bite-1.webp" alt="Snake Bite — прототип поясной сумки baggots" data-photo-item="snake-bite" width="2048" height="1901" decoding="async" loading="lazy" srcset="images/snake-bite-1-640w.webp 640w, images/snake-bite-1-1000w.webp 1000w, images/snake-bite-1.webp 2048w" sizes="(max-width: 760px) calc(100vw - 70px), (max-width: 1060px) 45vw, 330px" />
             </div>
           </article>
 
@@ -387,7 +389,7 @@
               </div>
             </div>
             <div class="lab-visual lab-product-visual">
-              <img src="images/blue-canarinho-1.webp" alt="Blue Canarinho baggots prototype" width="2048" height="1149" decoding="async" loading="lazy" srcset="images/blue-canarinho-1-640w.webp 640w, images/blue-canarinho-1-1000w.webp 1000w, images/blue-canarinho-1.webp 2048w" sizes="(max-width: 760px) calc(100vw - 70px), (max-width: 1060px) 45vw, 330px" />
+              <img src="images/blue-canarinho-1.webp" alt="Blue Canarinho — прототип поясной сумки baggots" data-photo-item="blue-canarinho" width="2048" height="1149" decoding="async" loading="lazy" srcset="images/blue-canarinho-1-640w.webp 640w, images/blue-canarinho-1-1000w.webp 1000w, images/blue-canarinho-1.webp 2048w" sizes="(max-width: 760px) calc(100vw - 70px), (max-width: 1060px) 45vw, 330px" />
             </div>
           </article>
 
@@ -401,7 +403,7 @@
               </div>
             </div>
             <div class="lab-visual lab-product-visual">
-              <img src="images/swiss-shadow-1.webp" alt="Swiss Shadow baggots prototype" width="2048" height="1536" decoding="async" loading="lazy" srcset="images/swiss-shadow-1-640w.webp 640w, images/swiss-shadow-1-1000w.webp 1000w, images/swiss-shadow-1.webp 2048w" sizes="(max-width: 760px) calc(100vw - 70px), (max-width: 1060px) 45vw, 330px" />
+              <img src="images/swiss-shadow-1.webp" alt="Swiss Shadow — прототип поясной сумки baggots" data-photo-item="swiss-shadow" width="2048" height="1536" decoding="async" loading="lazy" srcset="images/swiss-shadow-1-640w.webp 640w, images/swiss-shadow-1-1000w.webp 1000w, images/swiss-shadow-1.webp 2048w" sizes="(max-width: 760px) calc(100vw - 70px), (max-width: 1060px) 45vw, 330px" />
             </div>
           </article>
 
@@ -415,7 +417,7 @@
               </div>
             </div>
             <div class="lab-visual lab-product-visual lab-product-visual--logo">
-              <img src="images/baggie-logo-concept.webp" alt="baggie logo concept" width="1536" height="1024" decoding="async" loading="lazy" srcset="images/baggie-logo-concept-640w.webp 640w, images/baggie-logo-concept-1000w.webp 1000w, images/baggie-logo-concept.webp 1536w" sizes="(max-width: 760px) calc(100vw - 70px), (max-width: 1060px) 45vw, 330px" />
+              <img src="images/baggie-logo-concept.webp" alt="baggie — концепт логотипа" data-photo-item="baggie-line" width="1536" height="1024" decoding="async" loading="lazy" srcset="images/baggie-logo-concept-640w.webp 640w, images/baggie-logo-concept-1000w.webp 1000w, images/baggie-logo-concept.webp 1536w" sizes="(max-width: 760px) calc(100vw - 70px), (max-width: 1060px) 45vw, 330px" />
             </div>
           </article>
 
@@ -429,11 +431,13 @@
           <h2 data-i18n="contacts.title">Выбрал сумку? Пиши.</h2>
           <p data-i18n="contacts.text"></p>
         </div>
-        <div class="socials">
-          <a class="btn primary" href="https://vk.com/baggots" target="_blank" rel="noopener" data-i18n="contacts.vk">Написать / смотреть VK</a>
-          <a class="btn ghost" href="https://www.instagram.com/baggots_shop/" target="_blank" rel="noopener">Instagram</a>
-          <a class="btn disabled" href="#" aria-disabled="true" data-i18n="common.maxSoon">MAX скоро</a>
-          <a class="btn" href="https://www.threads.com/@baggots_shop" target="_blank" rel="noopener">Threads</a>
+        <div class="socials contact-options">
+          <button class="btn primary contact-main-cta" type="button" data-contact-source="contact" data-i18n="quick.contactCta">Написать</button>
+          <div class="contact-social-links" aria-label="Социальные сети" data-i18n-aria="quick.socials">
+          <a class="btn ghost social-link" href="https://vk.com/baggots" target="_blank" rel="noopener noreferrer" data-social="vk" data-contact-source="contact_direct"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.5-3.5a7.5 7.5 0 1 1 13.5-4Z"/><path d="M9 10h7M9 13h5"/></svg><span>VK</span></a>
+          <a class="btn ghost social-link" href="https://www.instagram.com/baggots_shop/" target="_blank" rel="noopener noreferrer" data-social="instagram" data-contact-source="contact_direct"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+          <a class="btn ghost social-link" href="https://www.threads.com/@baggots_shop" target="_blank" rel="noopener noreferrer" data-social="threads" data-contact-source="contact_direct"><span class="social-icon" aria-hidden="true">@</span><span>Threads</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -464,17 +468,35 @@
             <div class="spec"><span data-i18n="modal.piece">Экземпляр</span><span data-i18n="modal.unique">уникальный</span></div>
           </div>
           <div class="modal-actions">
-            <a class="btn primary" href="https://vk.com/baggots" target="_blank" rel="noopener" data-i18n="modal.writeVk">Написать в VK</a>
-            <a class="btn ghost" href="https://www.instagram.com/baggots_shop/" target="_blank" rel="noopener">Instagram</a>
-            <a class="btn disabled" href="#" aria-disabled="true" data-i18n="common.maxSoon">MAX скоро</a>
+            <button type="button" class="btn primary" id="modalContact" data-contact-source="product_modal" data-i18n="quick.want">Хочу такую</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
+  <dialog id="contactDialog" class="contact-dialog" aria-labelledby="contactDialogTitle" aria-describedby="contactDialogText">
+    <div class="contact-dialog-inner">
+      <button class="contact-dialog-close" type="button" id="closeContactDialog" aria-label="Закрыть" data-i18n-aria="modal.close" autofocus>×</button>
+      <h2 id="contactDialogTitle" data-i18n="quick.choose">Куда написать?</h2>
+      <p id="contactDialogText" data-i18n="quick.chooseText">Выбери удобную соцсеть. Обсудим вариант.</p>
+      <div id="contactModelRow" class="contact-model" hidden>
+        <span id="contactModel"></span>
+        <button type="button" id="copyContactModel" class="btn ghost" data-i18n="quick.copy">Копировать название</button>
+        <span id="contactCopyStatus" role="status" class="contact-copy-status"></span>
+      </div>
+      <div class="contact-dialog-links">
+          <a class="btn ghost social-link" href="https://vk.com/baggots" target="_blank" rel="noopener noreferrer" data-social="vk" data-contact-source="chooser"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.5-3.5a7.5 7.5 0 1 1 13.5-4Z"/><path d="M9 10h7M9 13h5"/></svg><span>VK</span></a>
+          <a class="btn ghost social-link" href="https://www.instagram.com/baggots_shop/" target="_blank" rel="noopener noreferrer" data-social="instagram" data-contact-source="chooser"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+          <a class="btn ghost social-link" href="https://www.threads.com/@baggots_shop" target="_blank" rel="noopener noreferrer" data-social="threads" data-contact-source="chooser"><span class="social-icon" aria-hidden="true">@</span><span>Threads</span></a>
+      </div>
+    </div>
+  </dialog>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Наверх" data-i18n-aria="quick.top" hidden>↑</button>
+
   <script src="translations.js"></script>
-  <script src="script.js"></script>
+  <script src="quick-wins.js"></script>
+  <script src="script.js?v=20261228"></script>
   <script src="mobile-menu.js"></script>
 </body>
 </html>
