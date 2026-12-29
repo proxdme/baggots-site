@@ -250,7 +250,14 @@ function setLanguage(language, save = true) {
 function startHeroCarousel() {
   const stage = heroCarouselImage?.parentElement;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (!stage || reduceMotion.matches) return;
+  if (!stage) return;
+  // Isolate the two fading layers inside the photo frame. Keep the
+  // branded sticker above the frame, including during the crossfade.
+  stage.style.isolation = "isolate";
+  stage.style.zIndex = "0";
+  const sticker = stage.parentElement?.querySelector(".sticker");
+  if (sticker) sticker.style.zIndex = "2";
+  if (reduceMotion.matches) return;
   const gallery = [
     ...bags.map((bag) => ({ src: bag.photos[0], item: bag, index: 0 })),
     ...labItems.map((item) => ({ src: item.photos[0], item, index: 0 }))
