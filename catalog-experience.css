@@ -88,3 +88,70 @@
 .use-card--feature .use-card__image img { object-position:center; }
 .catalog-photo-note { font-size:12px; line-height:1.55; color:#756f68; margin:4px 0 12px; }
 .catalog-photo-note[hidden] { display:none !important; }
+
+/* 2026-12-29: hero photo composition / keep the branded sticker clear of the bag. */
+.hero .hero-card {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 20px;
+  min-width: 0;
+  padding: 12px 12px 24px 24px;
+  margin-top: 12px;
+}
+.hero .hero-stage {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  flex: 0 0 auto;
+  isolation: isolate;
+  z-index: 0;
+}
+.hero .hero-stage img {
+  padding: 8px;
+  object-fit: contain;
+  object-position: center;
+}
+.hero .sticker {
+  position: relative;
+  inset: auto;
+  align-self: flex-start;
+  max-width: min(320px, calc(100% - 24px));
+  margin: 0 12px 5px 4px;
+  padding: 12px 16px;
+  transform: rotate(-2.5deg);
+  transform-origin: center;
+  z-index: 2;
+  line-height: 1.4;
+}
+
+@media (max-width: 1080px) {
+  .hero .hero-card {
+    width: 100%;
+    max-width: 680px;
+    justify-self: center;
+    margin-top: 0;
+    padding: 12px 12px 22px 18px;
+  }
+}
+@media (max-width: 620px) {
+  .hero .hero-card {
+    gap: 15px;
+    padding: 10px 10px 20px;
+    border-radius: 26px;
+  }
+  .hero .hero-stage {
+    border-radius: 19px;
+  }
+  .hero .hero-stage img {
+    padding: 5px;
+  }
+  .hero .sticker {
+    max-width: calc(100% - 18px);
+    margin: 0 8px 3px 4px;
+    padding: 10px 12px;
+    font-size: 14px;
+    transform: rotate(-2deg);
+  }
+}
