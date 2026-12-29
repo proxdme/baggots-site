@@ -29,7 +29,7 @@ const modalMaterials = document.querySelector("#modalMaterials");
 const modalSize = document.querySelector("#modalSize");
 const modalMainPhoto = document.querySelector("#modalMainPhoto");
 const modalThumbs = document.querySelector("#modalThumbs");
-const heroCarouselImage = document.querySelector("#heroCarouselImage");
+let heroCarouselImage = document.querySelector("#heroCarouselImage");
 const metaDescription = document.querySelector("#metaDescription");
 
 function getNested(object, path) {
@@ -248,38 +248,158 @@ function setLanguage(language, save = true) {
 }
 
 function startHeroCarousel() {
-  if (!heroCarouselImage) return;
+  const stage = heroCarouselImage?.parentElement;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!stage || reduceMotion.matches) return;
   const gallery = [
     ...bags.map((bag) => ({ src: bag.photos[0], item: bag, index: 0 })),
     ...labItems.map((item) => ({ src: item.photos[0], item, index: 0 }))
-  ];
-  let current = 0;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  ].filter(frame => Boolean(frame.src));
+  if (gallery.length < 2) return;
+
+  // Keep the frame geometry and the existing CSS. The second layer is
+  // invisible until its responsive image has finished loading and decoding.
+  const FADE_MS = 450;
+  const INTERVAL_MS = 3200;
+  let cursor = 0;
   let heroVisible = true;
+
+  function makeLayer(image, visible) {
+    const layer = document.createElement("div");
+    layer.style.cssText = "position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:#fff;pointer-events:none;";
+    layer.style.opacity = visible ? "1" : "0";
+    layer.style.zIndex = "0";
+    if (!visible) layer.setAttribute("aria-hidden", "true");
+    image.classList.remove("is-fading");
+    image.style.opacity = "1";
+    image.style.transition = "none";
+    layer.append(image);
+    return layer;
+  }
+  const bufferImage = document.createElement("img");
+  bufferImage.decoding = "async";
+  bufferImage.fetchPriority = "low";
+  bufferImage.alt = "";
+  let activeLayer = makeLayer(heroCarouselImage, true);
+  let bufferLayer = makeLayer(bufferImage, false);
+  let inactiveImage = bufferImage;
+  stage.append(activeLayer, bufferLayer);
+
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; });
-    observer.observe(heroCarouselImage);
+    observer.observe(stage);
   }
 
-  setInterval(() => {
-    if (!heroVisible || document.hidden) return;
-    current = (current + 1) % gallery.length;
-    heroCarouselImage.classList.add("is-fading");
-    setTimeout(() => {
-      const nextSrc = gallery[current].src;
-      heroCarouselImage.removeAttribute("srcset");
-      heroCarouselImage.removeAttribute("sizes");
-      if (optimizedImageSets[nextSrc]) {
-        heroCarouselImage.sizes = "(max-width: 760px) 90vw, 550px";
-        heroCarouselImage.srcset = optimizedImageSets[nextSrc];
-      }
-      heroCarouselImage.src = nextSrc;
-      heroCurrentItem = gallery[current].item;
-      heroCurrentPhotoIndex = gallery[current].index;
-      heroCarouselImage.alt = photoAlt(heroCurrentItem, heroCurrentPhotoIndex);
-      heroCarouselImage.classList.remove("is-fading");
-    }, 220);
-  }, 3200);
+  async function prepareFrame(image, frame) {
+    // All attribute changes happen on the hidden buffer, not the visible image.
+    image.removeAttribute("src");
+    image.removeAttribute("srcset");
+    image.removeAttribute("sizes");
+    if (optimizedImageSets[frame.src]) {
+      image.sizes = "(max-width: 760px) 90vw, 550px";
+      image.srcset = optimizedImageSets[frame.src];
+    }
+    image.src = frame.src;
+
+    // decode() also waits for the selected srcset candidate. Legacy fallback
+    // uses load/error; a timeout avoids getting stuck on a slow/broken file.
+    let timeout;
+    let cleanup = () => {};
+    try {
+      const ready = typeof image.decode === "function"
+        ? image.decode()
+        : new Promise((resolve, reject) => {
+            if (image.complete) {
+              if (image.naturalWidth) resolve();
+              else reject(new Error("Image failed to load"));
+              return;
+            }
+            const loaded = () => resolve();
+            const failed = () => reject(new Error("Image failed to load"));
+            cleanup = () => {
+              image.removeEventListener("load", loaded);
+              image.removeEventListener("error", failed);
+            };
+            image.addEventListener("load", loaded, {once:true});
+            image.addEventListener("error", failed, {once:true});
+          });
+      await Promise.race([
+        ready,
+        new Promise((_, reject) => {
+          timeout = setTimeout(() => reject(new Error("Image load timeout")), 12000);
+        })
+      ]);
+      return image.naturalWidth > 0;
+    } catch {
+      return false;
+    } finally {
+      clearTimeout(timeout);
+      cleanup();
+    }
+  }
+
+  function crossfade(frame) {
+    return new Promise(resolve => {
+      // The old layer remains opaque throughout the entire transition.
+      // No empty background ever has to be revealed between product photos.
+      activeLayer.style.zIndex = "0";
+      bufferLayer.style.zIndex = "1";
+      bufferLayer.style.transition = "none";
+      bufferLayer.style.opacity = "0";
+      void bufferLayer.offsetWidth;
+      let done = false;
+      let fallback;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(fallback);
+        bufferLayer.removeEventListener("transitionend", onEnd);
+        bufferLayer.style.transition = "none";
+        bufferLayer.style.opacity = "1";
+        activeLayer.style.transition = "none";
+        activeLayer.style.opacity = "0";
+        activeLayer.style.zIndex = "0";
+        activeLayer.setAttribute("aria-hidden", "true");
+        bufferLayer.removeAttribute("aria-hidden");
+        heroCarouselImage.removeAttribute("id");
+        heroCarouselImage.alt = "";
+        inactiveImage.id = "heroCarouselImage";
+        heroCurrentItem = frame.item;
+        heroCurrentPhotoIndex = frame.index;
+        inactiveImage.alt = photoAlt(heroCurrentItem, heroCurrentPhotoIndex);
+        [heroCarouselImage, inactiveImage] = [inactiveImage, heroCarouselImage];
+        [activeLayer, bufferLayer] = [bufferLayer, activeLayer];
+        resolve();
+      };
+      const onEnd = event => {
+        if (event.target === bufferLayer && event.propertyName === "opacity") finish();
+      };
+      bufferLayer.addEventListener("transitionend", onEnd);
+      bufferLayer.style.transition = `opacity ${FADE_MS}ms ease`;
+      bufferLayer.style.opacity = "1";
+      fallback = setTimeout(finish, FADE_MS + 100);
+    });
+  }
+
+  async function nextFrame() {
+    let delay = INTERVAL_MS;
+    try {
+      if (!heroVisible || document.hidden || reduceMotion.matches) return;
+      cursor = (cursor + 1) % gallery.length;
+      const frame = gallery[cursor];
+      if (frame.src === heroCarouselImage.getAttribute("src")) return;
+      const ready = await prepareFrame(inactiveImage, frame);
+      // A slow connection, failed frame, background tab or off-screen hero
+      // must never hide the currently displayed photo.
+      if (!ready || !heroVisible || document.hidden || reduceMotion.matches) return;
+      await crossfade(frame);
+      delay = INTERVAL_MS - FADE_MS;
+    } finally {
+      // Schedule only after the previous load/fade has finished.
+      setTimeout(nextFrame, delay);
+    }
+  }
+  setTimeout(nextFrame, INTERVAL_MS);
 }
 
 document.querySelectorAll(".language-button").forEach((button) => {
