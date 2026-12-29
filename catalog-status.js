@@ -20,6 +20,7 @@ window.BAGGOTS_CATALOG_STATUS = {
   "craft-one":     "available", // Craft One
   "coffee-run":    "available", // Coffee Run
   "denim-pocket":  "available", // Denim Pocket
+  "denim-nomad":   "available", // Denim Nomad — уточнить фактическое наличие
 
   // GOAT Lab — отдельная лаборатория, не каталог складских остатков.
   "snake-bite":    "prototype", // Snake Bite

@@ -143,6 +143,24 @@ const bags = [
       size: "approx. 300 × 150 × 70 mm"
     },
     photos: ["images/denim-pocket-1.webp", "images/denim-pocket-2.svg", "images/denim-pocket-3.svg", "images/denim-pocket-4.svg", "images/denim-pocket-5.svg", "images/outdoor/denim-01.webp"]
+  },
+  {
+    id: "denim-nomad", title: "Denim Nomad",
+    ru: {
+      price: "по запросу",
+      short: "Город без границ. Тёмный деним и яркий геометрический ремень.",
+      description: "Джинсовая сумка ручной работы с двумя молниями, внешним накладным карманом и выразительным ремнём. Для тех, кто любит гулять без маршрута. Город без границ. Изображение с художественной обработкой.",
+      materials: "деним, тканевые вставки, ремень с геометрическим рисунком",
+      size: "по запросу"
+    },
+    en: {
+      price: "on request",
+      short: "Made for wandering. Dark denim and a vivid geometric strap.",
+      description: "A handmade denim bag with two zippers, an outer patch pocket and an expressive patterned strap. For those who like to wander without a map. Made for wandering. Artistically edited image.",
+      materials: "denim, fabric panels, geometric-patterned strap",
+      size: "on request"
+    },
+    photos: ["images/denim-nomad-1.webp"]
   }
 ];
 

@@ -29,6 +29,7 @@ const photoDescriptions = {
   "craft-one": ["Коричневая поясная сумка baggots Craft One с крафтовой фактурой", "Brown baggots Craft One belt bag with a craft texture"],
   "coffee-run": ["Поясная сумка baggots Coffee Run из кофейной упаковки", "baggots Coffee Run belt bag made from coffee packaging"],
   "denim-pocket": ["Джинсовая поясная сумка baggots Denim Pocket с внешним карманом", "Denim baggots Denim Pocket belt bag with an outer pocket"],
+  "denim-nomad": ["Джинсовая сумка baggots Denim Nomad с ярким геометрическим ремнём на городском фоне", "Denim baggots Denim Nomad bag with a colourful geometric strap on a city street"],
   "london-mess-outdoor": ["Поясная сумка baggots London Mess в реальной носке", "baggots London Mess belt bag in real-life use"],
   "denim-pocket-outdoor": ["Джинсовая поясная сумка baggots Denim Pocket в реальной носке", "Denim baggots Denim Pocket belt bag in real-life use"],
   "snake-bite": ["Прототип baggots Snake Bite с фактурой под змеиную кожу и жёлтыми молниями", "baggots Snake Bite prototype with snake-effect texture and yellow zippers"],
