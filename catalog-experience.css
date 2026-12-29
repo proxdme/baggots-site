@@ -1,0 +1,65 @@
+/* baggots / catalogue depth — 29.12.2026 */
+.catalog-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:0 0 24px; }
+.catalog-filters { display:flex; flex-wrap:wrap; gap:7px; }
+.catalog-filter, .catalog-lab-link { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:9px 16px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--muted); font:800 14px/1.2 "Nunito Sans",Arial,sans-serif; cursor:pointer; transition:color .18s, background .18s, border-color .18s; }
+.catalog-filter[aria-pressed="true"] { background:var(--text); color:var(--bg); border-color:var(--text); }
+.catalog-filter:not([aria-pressed="true"]):hover, .catalog-lab-link:hover { color:var(--blue); border-color:var(--blue); }
+.catalog-lab-link { background:transparent; color:var(--blue); border-color:rgba(17,118,201,.36); }
+.catalog-filter:focus-visible, .catalog-lab-link:focus-visible, .gallery-image-button:focus-visible, .gallery-arrow:focus-visible, .gallery-zoom-close:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+.catalog-group-heading { grid-column:1 / -1; margin:14px 0 0; color:var(--text); font:800 clamp(18px,2.1vw,25px)/1.2 "Montserrat Alternates","Nunito Sans",Arial,sans-serif; letter-spacing:-.03em; }
+.catalog-group-heading:first-child { margin-top:0; }
+.catalog-empty { grid-column:1 / -1; padding:28px 20px; border:1px dashed var(--line); border-radius:22px; background:var(--card); color:var(--muted); text-align:center; }
+.catalog-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.bag-row h3 { min-width:0; overflow-wrap:anywhere; }
+.status[data-model-status] { white-space:normal; line-height:1.2; text-align:center; }
+.bag-row .status[data-model-status] { max-width:52%; flex:0 1 auto; }
+.status[data-model-status="available"] { background:#e4eedf; color:#345335; }
+.status[data-model-status="sold"], .status[data-model-status="archive"] { background:#eae5dd; color:#655d54; }
+.status[data-model-status="coming_soon"] { background:rgba(17,118,201,.11); color:#125f9b; }
+.status[data-model-status="prototype"] { background:#292d35; color:#fff9ed; }
+.status[data-model-status="concept"] { background:#dfe9f8; color:#24548c; }
+.bag-card[data-model-status="sold"], .bag-card[data-model-status="archive"] { background:linear-gradient(180deg,var(--card),#f5f0e8); }
+.bag-card[data-model-status="sold"] .bag-photo, .bag-card[data-model-status="archive"] .bag-photo { border-color:#d6ccbf; }
+.bag-cta-row .btn.ghost:hover { background:var(--blue-soft); color:var(--blue); border-color:var(--blue); }
+
+#lab .lab-product-card { background:linear-gradient(135deg,#fffaf2 0%,#f0ede7 100%); border-color:#cfc7bc; }
+#lab .lab-product-visual { background:radial-gradient(ellipse at 50% 40%,#fff 0%,#f4f0e9 74%); border-style:dashed; border-color:#baa99a; }
+#lab .lab-product-copy .status { letter-spacing:.075em; text-transform:uppercase; }
+.lab-invitation { color:var(--blue); margin-top:10px !important; font-size:15px; font-weight:800; }
+.catalog-availability-note { padding:13px 15px; border-radius:14px; border:1px solid var(--line); background:var(--card); font-size:15px; color:var(--muted); line-height:1.45; }
+.modal-actions #modalContact { flex:1 1 190px; min-height:50px; }
+.modal-actions #shareModel { flex:0 1 auto; min-height:50px; }
+.catalog-share-feedback { color:var(--blue); overflow-wrap:anywhere; font-size:14px; line-height:1.4; margin:10px 0 0; user-select:text; }
+
+.catalog-gallery { position:relative; touch-action:pan-y; display:flex; align-items:center; justify-content:center; isolation:isolate; }
+.gallery-image-button { position:relative; display:grid; place-items:center; width:100%; min-width:0; min-height:inherit; max-height:inherit; background:none; border:0; padding:0; cursor:zoom-in; color:var(--text); }
+.catalog-gallery .gallery-image-button img { max-height:520px; max-width:100%; height:auto; width:100%; object-fit:contain; padding:12px 35px; }
+.gallery-arrow, .gallery-zoom-icon, .gallery-count { position:absolute; display:grid; place-items:center; z-index:2; background:rgba(255,250,242,.94); border:1px solid var(--line); color:var(--text); border-radius:50%; font-family:inherit; box-shadow:0 3px 12px rgba(30,30,30,.08); }
+.gallery-arrow { top:50%; transform:translateY(-50%); width:42px; height:42px; font-size:32px; line-height:1; padding:0 0 3px; cursor:pointer; }
+.gallery-prev { left:8px; }
+.gallery-next { right:8px; }
+.gallery-arrow:hover { border-color:var(--blue); color:var(--blue); }
+.gallery-zoom-icon { pointer-events:none; top:10px; right:10px; width:34px; height:34px; font-size:25px; line-height:1; }
+.gallery-count { pointer-events:none; bottom:10px; left:50%; transform:translateX(-50%); font-size:12px; font-weight:900; border-radius:999px; padding:5px 12px; }
+#modalThumbs { grid-template-columns:repeat(auto-fit,minmax(50px,1fr)); }
+#modalThumbs .thumb { min-width:0; }
+.photo-zoom { position:fixed; margin:auto; padding:12px; width:min(1100px,96vw); max-width:96vw; max-height:94vh; border:1px solid var(--line); background:#fff; border-radius:24px; color:var(--text); overflow:auto; overscroll-behavior:contain; }
+.photo-zoom::backdrop { background:rgba(23,23,23,.82); backdrop-filter:blur(4px); }
+.photo-zoom img { display:block; margin:auto; width:100%; max-height:calc(90vh - 24px); object-fit:contain; }
+.gallery-zoom-close { position:absolute; top:10px; right:10px; width:44px; height:44px; border-radius:50%; background:var(--card); border:1px solid var(--line); color:var(--text); font:500 27px/1 Arial,sans-serif; cursor:pointer; z-index:2; }
+
+@media (max-width:760px) {
+  .catalog-toolbar { gap:10px; margin-bottom:18px; }
+  .catalog-filters { gap:6px; }
+  .catalog-filter,.catalog-lab-link { min-height:42px; padding:9px 13px; font-size:14px; }
+  .catalog-group-heading { margin-top:10px; }
+  .bag-row .status[data-model-status] { max-width:65%; }
+  .catalog-gallery .gallery-image-button img { max-height:340px; padding:8px 32px; }
+  .gallery-arrow { width:36px; height:36px; font-size:27px; }
+  .gallery-prev { left:5px; } .gallery-next { right:5px; }
+  #modalThumbs { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #modalThumbs .thumb { height:60px; }
+  .modal-actions #modalContact,.modal-actions #shareModel { flex:1 1 100%; }
+  .photo-zoom { border-radius:16px; padding:5px; }
+}
+@media (prefers-reduced-motion:reduce) { .catalog-filter,.catalog-lab-link { transition:none; } }

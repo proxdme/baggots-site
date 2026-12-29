@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="mobile-menu.css" />
   <script src="site-config.js"></script>
   <link rel="stylesheet" href="quick-wins.css?v=20261228" />
+  <link rel="stylesheet" href="catalog-experience.css?v=20261229" />
 </head>
 <body id="top">
   <div class="site-world-map" aria-hidden="true"></div>
@@ -350,7 +351,17 @@
           <h2 data-i18n="bags.title">Сумки</h2>
           <p data-i18n="bags.intro"></p>
         </div>
+        <div class="catalog-toolbar">
+          <div class="catalog-filters" role="group" aria-label="Фильтр каталога" data-i18n-aria="catalog.filters">
+            <button type="button" class="catalog-filter" data-catalog-filter="all" aria-pressed="true" data-i18n="catalog.all">Все</button>
+            <button type="button" class="catalog-filter" data-catalog-filter="available" aria-pressed="false" data-i18n="catalog.available">В наличии</button>
+            <button type="button" class="catalog-filter" data-catalog-filter="archived" aria-pressed="false" data-i18n="catalog.archived">Архив</button>
+            <button type="button" class="catalog-filter" data-catalog-filter="soon" aria-pressed="false" data-i18n="catalog.soon">Скоро</button>
+          </div>
+          <a class="catalog-lab-link" href="#lab">Goat Lab ↗</a>
+        </div>
         <div class="grid" id="bagsGrid"></div>
+        <p id="catalogResult" class="catalog-sr-only" role="status"></p>
       </div>
     </section>
 
@@ -361,13 +372,13 @@
             <div class="eyebrow" data-i18n="lab.eyebrow"></div>
             <h2>Goat Lab</h2>
           </div>
-          <p data-i18n="lab.text"></p>
+          <div><p data-i18n="lab.text"></p><p class="lab-invitation" data-i18n="catalog.labNote">Можно обсудить изготовление похожего изделия.</p></div>
         </div>
 
         <div class="lab-grid">
           <article class="lab-card lab-product-card" data-lab-id="snake-bite" tabindex="0" aria-label="Snake Bite">
             <div class="lab-product-copy">
-              <span class="status">prototype</span>
+              <span class="status" data-lab-status>prototype</span>
               <h3>Snake Bite</h3>
               <p data-i18n="lab.snakeShort"></p>
               <div class="hero-actions">
@@ -381,7 +392,7 @@
 
           <article class="lab-card lab-product-card" data-lab-id="blue-canarinho" tabindex="0" aria-label="Blue Canarinho">
             <div class="lab-product-copy">
-              <span class="status">prototype</span>
+              <span class="status" data-lab-status>prototype</span>
               <h3>Blue Canarinho</h3>
               <p data-i18n="lab.blueShort"></p>
               <div class="hero-actions">
@@ -395,7 +406,7 @@
 
           <article class="lab-card lab-product-card" data-lab-id="swiss-shadow" tabindex="0" aria-label="Swiss Shadow">
             <div class="lab-product-copy">
-              <span class="status">prototype</span>
+              <span class="status" data-lab-status>prototype</span>
               <h3>Swiss Shadow</h3>
               <p data-i18n="lab.swissShort"></p>
               <div class="hero-actions">
@@ -409,7 +420,7 @@
 
           <article class="lab-card lab-product-card" data-lab-id="baggie-line" tabindex="0" aria-label="baggie">
             <div class="lab-product-copy">
-              <span class="status">concept</span>
+              <span class="status" data-lab-status>concept</span>
               <h3>baggie</h3>
               <p data-i18n="lab.baggieShort"></p>
               <div class="hero-actions">
@@ -452,8 +463,14 @@
       <button class="close" id="closeModal" type="button" aria-label="Закрыть" data-i18n-aria="modal.close">×</button>
       <div class="modal-inner">
         <div>
-          <div class="main-modal-photo">
-            <img id="modalMainPhoto" alt="" decoding="async" />
+          <div class="main-modal-photo catalog-gallery" id="catalogGallery" role="group" data-i18n-aria="catalog.gallery" aria-label="Фотографии модели">
+            <button type="button" class="gallery-image-button" id="zoomGalleryPhoto" data-i18n-aria="catalog.zoom" aria-label="Увеличить фотографию">
+              <img id="modalMainPhoto" alt="" decoding="async" />
+              <span class="gallery-zoom-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4M10.5 7.5v6M7.5 10.5h6"/></svg></span>
+            </button>
+            <button type="button" class="gallery-arrow gallery-prev" id="galleryPrev" data-i18n-aria="catalog.prev" aria-label="Предыдущее фото">‹</button>
+            <button type="button" class="gallery-arrow gallery-next" id="galleryNext" data-i18n-aria="catalog.next" aria-label="Следующее фото">›</button>
+            <span class="gallery-count" id="galleryCount" aria-live="polite"></span>
           </div>
           <div class="thumbs" id="modalThumbs"></div>
         </div>
@@ -461,6 +478,7 @@
           <span class="status" id="modalStatus"></span>
           <h2 id="modalTitle"></h2>
           <p class="description" id="modalDescription"></p>
+          <p id="modalAvailabilityNote" class="catalog-availability-note" hidden></p>
           <div class="specs">
             <div class="spec"><span data-i18n="modal.price">Цена</span><span id="modalPrice"></span></div>
             <div class="spec"><span data-i18n="modal.materials">Материалы</span><span id="modalMaterials"></span></div>
@@ -469,12 +487,19 @@
           </div>
           <div class="modal-actions">
             <button type="button" class="btn primary" id="modalContact" data-contact-source="product_modal" data-i18n="quick.want">Хочу такую</button>
+            <button type="button" class="btn ghost" id="shareModel" data-i18n="catalog.share">Скопировать ссылку</button>
           </div>
+          <p id="shareFeedback" class="catalog-share-feedback" role="status" hidden></p>
         </div>
       </div>
     </div>
   </div>
 
+  <dialog id="photoZoom" class="photo-zoom" aria-labelledby="photoZoomTitle">
+    <h2 id="photoZoomTitle" class="catalog-sr-only" data-i18n="catalog.zoomTitle">Фотография крупным планом</h2>
+    <button type="button" class="gallery-zoom-close" id="closePhotoZoom" data-i18n-aria="modal.close" aria-label="Закрыть" autofocus>×</button>
+    <img id="zoomedPhoto" alt="" decoding="async" />
+  </dialog>
   <dialog id="contactDialog" class="contact-dialog" aria-labelledby="contactDialogTitle" aria-describedby="contactDialogText">
     <div class="contact-dialog-inner">
       <button class="contact-dialog-close" type="button" id="closeContactDialog" aria-label="Закрыть" data-i18n-aria="modal.close" autofocus>×</button>
@@ -495,8 +520,11 @@
   <button type="button" class="back-to-top" id="backToTop" aria-label="Наверх" data-i18n-aria="quick.top" hidden>↑</button>
 
   <script src="translations.js"></script>
-  <script src="quick-wins.js"></script>
-  <script src="script.js?v=20261228"></script>
+  <script src="quick-wins.js?v=20261229"></script>
+  <script src="catalog-status.js"></script>
+  <script src="catalog.js?v=20261229"></script>
+  <script src="catalog-experience.js?v=20261229"></script>
+  <script src="script.js?v=20261229"></script>
   <script src="mobile-menu.js"></script>
 </body>
 </html>

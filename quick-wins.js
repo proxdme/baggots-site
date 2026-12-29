@@ -64,7 +64,9 @@ function openContactChooser(item, source, trigger) {
   if (contactDialog.open) return;
   const modelId = item?.id?.replace(/-outdoor$/, "") || "";
   const title = item?.title || "";
-  contactContext = {model_id: modelId, model: title, source};
+  contactContext = {model_id: modelId, model: title, source, model_status: catalogState(item)};
+  const note = item ? catalogNote(catalogState(item)) : "";
+  document.getElementById("contactDialogText").textContent = note || quickText("chooseText");
   contactReturnFocus = trigger;
   document.getElementById("contactModelRow").hidden = !title;
   document.getElementById("contactModel").textContent = title;
@@ -139,7 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const item = source === "card" ? bags.find(b => b.id === trigger.dataset.modelId)
         : source === "product_modal" ? currentOpenItem : null;
       if (source !== "contact" && !item) return;
-      baggotsTrack("baggots_cta_click", {source, model_id: item?.id?.replace(/-outdoor$/, "") || "", model: item?.title || ""});
+      baggotsTrack("baggots_cta_click", {source, ...catalogFields(item)});
       openContactChooser(item, source, trigger);
       return;
     }
@@ -151,7 +153,8 @@ document.addEventListener("DOMContentLoaded", () => {
       baggotsTrack("baggots_social_click", {
         source: source === "chooser" ? contactContext?.source || source : source,
         via: source, network, model_id: source === "chooser" ? contactContext?.model_id || "" : "",
-        model: source === "chooser" ? contactContext?.model || "" : ""
+        model: source === "chooser" ? contactContext?.model || "" : "",
+        model_status: source === "chooser" ? contactContext?.model_status || "" : ""
       });
       if (source === "chooser") closeContactChooser();
       return;

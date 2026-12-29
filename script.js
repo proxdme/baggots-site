@@ -6,264 +6,13 @@ const contacts = {
   threads: "https://www.threads.com/@baggots_shop"
 };
 
-const bags = [
-  {
-    id: "red-zip", title: "Red Zip",
-    ru: {
-      status: "в наличии", price: "по запросу",
-      short: "Чёрная сумка с красными молниями. Строгая, но не скучная.",
-      description: "Спокойная чёрная база, яркие красные молнии и немного уличного характера. Подходит для города, прогулок и ситуаций, где карманы уже сдались. Ремень регулируется: можно носить на поясе или как кросс-боди.",
-      materials: "экокожа, Oxford 600D, полипропилен, полиэстер / по факту экземпляра",
-      size: "примерно 300 × 150 × 70 мм"
-    },
-    en: {
-      status: "available", price: "on request",
-      short: "Black with red zippers. Serious enough, never boring.",
-      description: "A calm black base, vivid red zippers and a little street character. Built for city walks and those moments when your pockets officially resign. The adjustable strap works around the waist or crossbody.",
-      materials: "eco-leather, 600D Oxford fabric, polypropylene, polyester / varies by piece",
-      size: "approx. 300 × 150 × 70 mm"
-    },
-    photos: ["images/red-zip-1.webp", "images/red-zip-2.svg", "images/red-zip-3.svg", "images/red-zip-4.svg", "images/red-zip-5.svg"]
-  },
-  {
-    id: "kfc-goat", title: "KFC Goat",
-    ru: {
-      status: "в наличии", price: "по запросу",
-      short: "Бежевая сумка с красным принтом. Вещь, которая сама начинает разговор.",
-      description: "Сумка с заметным красным принтом и мягкой бежевой базой. Немного рекламы, немного иронии, много характера. Основное отделение закрывается на молнию, есть внешний карман для мелочей.",
-      materials: "экокожа, Oxford 600D, полипропилен, полиэстер / по факту экземпляра",
-      size: "примерно 300 × 150 × 70 мм"
-    },
-    en: {
-      status: "available", price: "on request",
-      short: "Beige with a red print. The kind of bag that starts conversations by itself.",
-      description: "A bold red print on a soft beige base: part advertising relic, part joke, all character. The main compartment closes with a zipper, with an outer pocket for smaller essentials.",
-      materials: "eco-leather, 600D Oxford fabric, polypropylene, polyester / varies by piece",
-      size: "approx. 300 × 150 × 70 mm"
-    },
-    photos: ["images/kfc-goat-1.webp", "images/kfc-goat-2.svg", "images/kfc-goat-3.svg", "images/kfc-goat-4.svg", "images/kfc-goat-5.svg"]
-  },
-  {
-    id: "mystic-pocket", title: "Mystic Pocket",
-    ru: {
-      status: "в наличии", price: "по запросу",
-      short: "Чёрная сумка с символами: немного эзотерики, немного улицы.",
-      description: "Принт с символами, чёрная база и спокойная форма. Для тех, кто любит детали, которые можно рассматривать дольше трёх секунд.",
-      materials: "экокожа, Oxford 600D, полипропилен, полиэстер / по факту экземпляра",
-      size: "примерно 300 × 150 × 70 мм"
-    },
-    en: {
-      status: "available", price: "on request",
-      short: "Black symbols, quiet shape: a little mysticism, a little street.",
-      description: "Symbolic print, black base and a clean shape. Made for people who enjoy details worth staring at for more than three seconds.",
-      materials: "eco-leather, 600D Oxford fabric, polypropylene, polyester / varies by piece",
-      size: "approx. 300 × 150 × 70 mm"
-    },
-    photos: ["images/mystic-pocket-1.webp", "images/mystic-pocket-2.svg", "images/mystic-pocket-3.svg", "images/mystic-pocket-4.svg", "images/mystic-pocket-5.svg"]
-  },
-  {
-    id: "yellow-line", title: "Yellow Line",
-    ru: {
-      status: "в наличии", price: "по запросу",
-      short: "Чёрная сумка с жёлтыми молниями. Простая форма, яркий акцент.",
-      description: "Чёрная основа и жёлтые молнии — понятная городская сумка, но с заметным настроением. Без лишнего шума, но не без шалости.",
-      materials: "экокожа, Oxford 600D, полипропилен, полиэстер / по факту экземпляра",
-      size: "примерно 300 × 150 × 70 мм"
-    },
-    en: {
-      status: "available", price: "on request",
-      short: "Black bag, yellow zippers. Simple shape, loud detail.",
-      description: "A black base with yellow zippers: an easy city bag with a visible mood. No unnecessary noise, but definitely not completely innocent.",
-      materials: "eco-leather, 600D Oxford fabric, polypropylene, polyester / varies by piece",
-      size: "approx. 300 × 150 × 70 mm"
-    },
-    photos: ["images/yellow-line-1.webp", "images/yellow-line-2.svg", "images/yellow-line-3.svg", "images/yellow-line-4.svg", "images/yellow-line-5.svg"]
-  },
-  {
-    id: "london-mess", title: "London Mess",
-    ru: {
-      status: "в наличии", price: "по запросу",
-      short: "Британские флаги, газетный хаос и лёгкое чувство приключения.",
-      description: "Сумка с британскими флагами и газетным принтом. Очень в духе «я вышел за хлебом и случайно стал заметным».",
-      materials: "экокожа, Oxford 600D, полипропилен, полиэстер / по факту экземпляра",
-      size: "примерно 300 × 150 × 70 мм"
-    },
-    en: {
-      status: "available", price: "on request",
-      short: "British flags, newspaper chaos and a mild urge to go somewhere.",
-      description: "British flags and newspaper print, with strong “I only went out for bread and somehow became the main character” energy.",
-      materials: "eco-leather, 600D Oxford fabric, polypropylene, polyester / varies by piece",
-      size: "approx. 300 × 150 × 70 mm"
-    },
-    photos: ["images/london-mess-1.webp", "images/london-mess-2.svg", "images/london-mess-3.svg", "images/london-mess-4.svg", "images/london-mess-5.svg"]
-  },
-  {
-    id: "craft-one", title: "Craft One",
-    ru: {
-      status: "в наличии", price: "по запросу",
-      short: "Крафтовая коричневая фактура. Спокойная, тёплая, немного походная.",
-      description: "Коричневая крафтовая фактура, тёплый оттенок и спокойный вид. Сумка будто уже была в маленьком приключении и не против ещё одного.",
-      materials: "экокожа, Oxford 600D, полипропилен, полиэстер / по факту экземпляра",
-      size: "примерно 300 × 150 × 70 мм"
-    },
-    en: {
-      status: "available", price: "on request",
-      short: "Warm brown craft texture. Calm, cosy and slightly outdoorsy.",
-      description: "Brown craft texture, warm tone and a relaxed look. It feels as if this bag has already survived one small adventure and would happily accept another.",
-      materials: "eco-leather, 600D Oxford fabric, polypropylene, polyester / varies by piece",
-      size: "approx. 300 × 150 × 70 mm"
-    },
-    photos: ["images/craft-one-1.webp", "images/craft-one-2.svg", "images/craft-one-3.svg", "images/craft-one-4.svg", "images/craft-one-5.svg"]
-  },
-  {
-    id: "coffee-run", title: "Coffee Run",
-    ru: {
-      status: "в наличии", price: "по запросу",
-      short: "Сумка из кофейной упаковки. Upcycling без занудства.",
-      description: "Глянцевый кофейный принт, красный ремень и история материала, которому дали вторую жизнь. Подойдёт тем, кто любит вещи с прошлым и будущим.",
-      materials: "экокожа, Oxford 600D, полипропилен, полиэстер / по факту экземпляра",
-      size: "примерно 300 × 150 × 70 мм"
-    },
-    en: {
-      status: "available", price: "on request",
-      short: "A bag made from coffee packaging. Upcycling without the lecture.",
-      description: "Glossy coffee print, red strap and a material with both a past and a future. For people who like their objects to arrive with a story.",
-      materials: "eco-leather, 600D Oxford fabric, polypropylene, polyester / varies by piece",
-      size: "approx. 300 × 150 × 70 mm"
-    },
-    photos: ["images/coffee-run-1.webp", "images/coffee-run-2.svg", "images/coffee-run-3.svg", "images/coffee-run-4.svg", "images/coffee-run-5.svg"]
-  },
-  {
-    id: "denim-pocket", title: "Denim Pocket",
-    ru: {
-      status: "в наличии", price: "по запросу",
-      short: "Джинсовая сумка с внешним карманом. Дружелюбная, но с характером.",
-      description: "Деним, жёлтые молнии и внешний карман. Самая понятная из компании, но козлик всё равно где-то рядом.",
-      materials: "экокожа, Oxford 600D, полипропилен, полиэстер / по факту экземпляра",
-      size: "примерно 300 × 150 × 70 мм"
-    },
-    en: {
-      status: "available", price: "on request",
-      short: "Denim with an outer pocket. Friendly, but not without opinions.",
-      description: "Denim, yellow zippers and an outer pocket. Probably the most straightforward member of the group — although the goat is still nearby.",
-      materials: "eco-leather, 600D Oxford fabric, polypropylene, polyester / varies by piece",
-      size: "approx. 300 × 150 × 70 mm"
-    },
-    photos: ["images/denim-pocket-1.webp", "images/denim-pocket-2.svg", "images/denim-pocket-3.svg", "images/denim-pocket-4.svg", "images/denim-pocket-5.svg"]
-  }
-];
-
-const useCases = [
-  {
-    id: "london-mess-outdoor", title: "London Mess",
-    ru: {
-      status: "пример использования", price: "не товарная карточка",
-      description: "London Mess в реальной носке: в руках, кросс-боди, со спины и внутри. Здесь видно масштаб, посадку и то, как сумка ведёт себя не на белом фоне, а в жизни.",
-      materials: "живые фото London Mess", size: "ракурсы, носка, детали"
-    },
-    en: {
-      status: "in action", price: "not a product listing",
-      description: "London Mess in real use: carried by hand, crossbody, from the back and inside. A proper look at scale, fit and how the bag behaves away from the white studio background.",
-      materials: "real-life London Mess photos", size: "fit, angles and details"
-    },
-    photos: ["images/outdoor/british-01.webp", "images/outdoor/british-02.webp", "images/outdoor/british-03.webp", "images/outdoor/british-04.webp", "images/outdoor/british-05.webp"]
-  },
-  {
-    id: "denim-pocket-outdoor", title: "Denim Pocket",
-    ru: {
-      status: "пример использования", price: "не товарная карточка",
-      description: "Denim Pocket в живой носке: крупный план, посадка на корпусе, детали и полезный объём. Спокойная джинсовая версия без лишнего шума, но со своим характером.",
-      materials: "живые фото Denim Pocket", size: "ракурсы, носка, детали"
-    },
-    en: {
-      status: "in action", price: "not a product listing",
-      description: "Denim Pocket in real life: close-ups, on-body fit, details and useful capacity. A quiet denim version with no unnecessary noise and plenty of personality.",
-      materials: "real-life Denim Pocket photos", size: "fit, angles and details"
-    },
-    photos: ["images/outdoor/denim-01.webp", "images/outdoor/denim-02.webp", "images/outdoor/inside-01.webp"]
-  }
-];
-
-const labItems = [
-  {
-    id: "snake-bite", title: "Snake Bite",
-    ru: {
-      status: "prototype",
-      price: "прототип Goat Lab",
-      description: "Экспериментальная поясная сумка с фактурой под змеиную кожу, яркими жёлтыми молниями и контрастным ремнём. Заметная, цепкая и совсем не из тех вещей, которые тихо лежат в углу. Подходит для города, прогулок и случаев, когда хочется взять с собой только нужное — но сделать это с характером.",
-      materials: "текстиль с принтом под змеиную кожу, молнии, стропа и фурнитура",
-      size: "размер прототипа уточняется"
-    },
-    en: {
-      status: "prototype",
-      price: "Goat Lab prototype",
-      description: "An experimental belt bag with a faux snake-skin texture, bright yellow zippers and a bold contrast strap. Sharp, eye-catching and absolutely not the kind of piece that quietly blends into the background. Made for city walks, everyday carry and moments when you want the essentials close — with a little attitude.",
-      materials: "snake-effect printed textile, zippers, webbing and hardware",
-      size: "prototype dimensions to be confirmed"
-    },
-    photos: ["images/snake-bite-1.webp", "images/snake-bite-2.webp"]
-  },
-  {
-    id: "blue-canarinho", title: "Blue Canarinho",
-    ru: {
-      status: "prototype",
-      price: "прототип Goat Lab",
-      description: "Экспериментальная поясная сумка, посвящённая сборной Бразилии: синий корпус, яркий футбольный принт, чёрные молнии и настроение большого матча. Не сувенир с полки, а вещь, которая будто уже ждёт свистка и готова выйти на прогулку в стартовом составе.",
-      materials: "текстиль с футбольным принтом, стропа, молнии и фурнитура",
-      size: "размер прототипа уточняется"
-    },
-    en: {
-      status: "prototype",
-      price: "Goat Lab prototype",
-      description: "An experimental belt bag dedicated to Brazil’s national team: blue body, loud football print, black zippers and proper match-day energy. Not a shelf souvenir — more like a small starting-lineup member ready for a walk.",
-      materials: "football-print textile, webbing, zippers and hardware",
-      size: "prototype dimensions to be confirmed"
-    },
-    photos: ["images/blue-canarinho-1.webp"]
-  },
-  {
-    id: "swiss-shadow", title: "Swiss Shadow",
-    ru: {
-      status: "prototype",
-      price: "прототип Goat Lab",
-      description: "Экспериментальная поясная сумка, посвящённая сборной Швейцарии: чёрная, сдержанная, практичная и почти подозрительно собранная. Без лишнего шума, но с тем самым характером baggots, который появляется, когда нейтральность решает выйти на поле.",
-      materials: "чёрный текстиль, стропа, молнии и фурнитура",
-      size: "размер прототипа уточняется"
-    },
-    en: {
-      status: "prototype",
-      price: "Goat Lab prototype",
-      description: "An experimental belt bag dedicated to Switzerland’s national team: black, restrained, practical and almost suspiciously composed. Quiet on the surface, but with the baggots character that appears when neutrality decides to step onto the pitch.",
-      materials: "black textile, webbing, zippers and hardware",
-      size: "prototype dimensions to be confirmed"
-    },
-    photos: ["images/swiss-shadow-1.webp"]
-  },
-  {
-    id: "baggie-line", title: "baggie",
-    ru: {
-      status: "concept",
-      price: "концепт новой линейки",
-      description: "baggie — будущая маленькая линейка baggots для кошелёчков, косметичек и других небольших штук, которые обычно теряются в большой сумке и делают вид, что их там не было. Идея — сохранить козлиный характер baggots, но сделать его компактнее, шаловливее и ближе к маленьким аксессуарам.",
-      materials: "концепт линейки: кошельки, косметички, маленькие аксессуары",
-      size: "малый формат, параметры уточняются"
-    },
-    en: {
-      status: "concept",
-      price: "new line concept",
-      description: "baggie is a future small-accessories line from baggots: wallets, cosmetic pouches and other little things that usually disappear inside a bigger bag and pretend they were never there. The idea is to keep the baggots goat spirit, but make it smaller, cheekier and closer to everyday tiny carry.",
-      materials: "line concept: wallets, cosmetic pouches, small accessories",
-      size: "small format, details to be confirmed"
-    },
-    photos: ["images/baggie-logo-concept.webp"]
-  }
-];
-
-const lab = labItems[0];
-
 let currentLanguage = "ru";
 let currentOpenItem = null;
 let currentPhotoIndex = 0;
+let currentCatalogFilter = "all";
+let photoZoom = document.getElementById("photoZoom");
+let zoomReturnFocus = null;
+let shareGeneration = 0;
 let modalReturnFocus = null;
 let previousModalOverflow = "";
 let heroCurrentItem = bags[0];
@@ -341,26 +90,27 @@ function applyStaticTranslations() {
 function renderCards() {
   if (!bagsGrid) return;
   const dictionary = window.BAGGOTS_I18N[currentLanguage];
-
-  const bagCards = bags.map((bag) => {
+  const visible = currentCatalogFilter === "all" ? bags : bags.filter(bag => catalogGroup(catalogState(bag)) === currentCatalogFilter);
+  const cardMarkup = bag => {
     const item = translatedItem(bag);
+    const state = catalogState(bag);
+    const action = catalogAction(bag);
     return `
-      <article class="bag-card" data-bag-id="${bag.id}" tabindex="0" aria-label="${dictionary.modal.openCard} ${bag.title}">
+      <article class="bag-card" data-bag-id="${bag.id}" data-model-status="${state}" tabindex="0" aria-label="${dictionary.modal.openCard} ${bag.title}">
         <div class="bag-photo"><img src="${bag.photos[0]}" alt="${photoAlt(bag)}" loading="lazy" decoding="async" /></div>
         <div class="bag-info">
           <div class="bag-row">
             <h3>${bag.title}</h3>
-            <span class="status">${item.status}</span>
+            <span class="status" data-model-status="${state}">${catalogText("status")[state]}</span>
           </div>
           <p>${item.short}</p>
           <div class="bag-cta-row">
-            <button type="button" class="btn primary" data-contact-source="card" data-model-id="${bag.id}" aria-label="${dictionary.quick.wantModel}${bag.title}">${dictionary.quick.want}</button>
+            <button type="button" class="btn ${state === "available" ? "primary" : "ghost"}" data-contact-source="card" data-model-id="${bag.id}" aria-label="${action}: ${bag.title}">${action}</button>
           </div>
         </div>
       </article>
     `;
-  }).join("");
-
+  };
   const repairCard = `
     <article class="bag-card bag-card--repair" aria-label="${dictionary.repair.label}">
       <div class="repair-banner">
@@ -370,8 +120,25 @@ function renderCards() {
       </div>
     </article>
   `;
-
-  bagsGrid.innerHTML = bagCards + repairCard;
+  const groupTitle = {available:catalogText("available"),archived:catalogText("archiveGroup"),soon:catalogText("soonGroup")};
+  const groups = currentCatalogFilter === "all" ? ["available","archived","soon"] : [currentCatalogFilter];
+  bagsGrid.innerHTML = groups.map(group => {
+    const items = visible.filter(bag => catalogGroup(catalogState(bag)) === group);
+    const repair = group === "soon" ? repairCard : "";
+    if (!items.length && !repair) return "";
+    const heading = currentCatalogFilter === "all" ? `<h3 class="catalog-group-heading">${groupTitle[group]}</h3>` : "";
+    return heading + items.map(cardMarkup).join("") + repair;
+  }).join("") || `<p class="catalog-empty">${catalogText("empty")}</p>`;
+  document.querySelectorAll("[data-catalog-filter]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.catalogFilter === currentCatalogFilter)));
+  const result = document.getElementById("catalogResult");
+  if (result) result.textContent = visible.length ? `${catalogText(currentCatalogFilter === "all" ? "all" : currentCatalogFilter)}: ${visible.length}` : catalogText("empty");
+  document.querySelectorAll("[data-lab-id]").forEach(card => {
+    const item = labItems.find(x => x.id === card.dataset.labId);
+    if (!item) return;
+    const state = catalogState(item);
+    const badge = card.querySelector("[data-lab-status]");
+    if (badge) { badge.textContent = catalogText("status")[state]; badge.dataset.modelStatus = state; }
+  });
 }
 
 function setModalPhoto(itemSource, index) {
@@ -384,7 +151,16 @@ function setModalPhoto(itemSource, index) {
     modalMainPhoto.srcset = optimizedImageSets[src];
   }
   modalMainPhoto.src = src;
-  modalMainPhoto.alt = photoAlt(itemSource, index, true);
+  modalMainPhoto.alt = catalogPhotoAlt(itemSource, index, true);
+  const count = document.getElementById("galleryCount");
+  count.textContent = `${index + 1} / ${itemSource.photos.length}`;
+  document.getElementById("galleryPrev").hidden = itemSource.photos.length < 2;
+  document.getElementById("galleryNext").hidden = itemSource.photos.length < 2;
+  modalThumbs.querySelectorAll(".thumb").forEach(thumb => {
+    const active = Number(thumb.dataset.photoIndex) === index;
+    thumb.classList.toggle("active", active);
+    thumb.setAttribute("aria-pressed", String(active));
+  });
 }
 
 function populateModal(itemSource, index = 0) {
@@ -392,20 +168,27 @@ function populateModal(itemSource, index = 0) {
   const dictionary = window.BAGGOTS_I18N[currentLanguage];
 
   modalTitle.textContent = itemSource.title;
-  modalStatus.textContent = item.status;
+  const state = catalogState(itemSource);
+  const note = catalogNote(state);
+  modalStatus.textContent = catalogText("status")[state];
+  modalStatus.dataset.modelStatus = state;
   modalDescription.textContent = item.description;
-  modalPrice.textContent = item.price;
+  modalPrice.textContent = state === "sold" || state === "archive" ? catalogText("archivedPrice") : state === "available" ? item.price : catalogText("futurePrice");
+  const availability = document.getElementById("modalAvailabilityNote");
+  availability.textContent = note;
+  availability.hidden = !note;
+  document.getElementById("shareFeedback").hidden = true;
   modalMaterials.textContent = item.materials;
   modalSize.textContent = item.size;
   setModalPhoto(itemSource, index);
   const cta = document.getElementById("modalContact");
-  const kind = labItems.includes(itemSource) ? (itemSource.id === "baggie-line" ? "concept" : "discuss") : "want";
-  cta.textContent = dictionary.quick[kind];
-  cta.setAttribute("aria-label", `${dictionary.quick[kind]}: ${itemSource.title}`);
+  const action = catalogAction(itemSource);
+  cta.textContent = action;
+  cta.setAttribute("aria-label", `${action}: ${itemSource.title}`);
 
   modalThumbs.innerHTML = itemSource.photos.map((photo, index) => `
     <button class="thumb ${index === currentPhotoIndex ? "active" : ""}" type="button" data-photo-index="${index}" aria-pressed="${index === currentPhotoIndex}" aria-label="${dictionary.modal.photo} ${index + 1}">
-      <img src="${photo}" ${optimizedImageSets[photo] ? `srcset="${optimizedImageSets[photo]}" sizes="100px"` : ""} alt="${photoAlt(itemSource, index, true)}" loading="lazy" decoding="async" />
+      <img src="${photo}" ${optimizedImageSets[photo] ? `srcset="${optimizedImageSets[photo]}" sizes="100px"` : ""} alt="${catalogPhotoAlt(itemSource, index, true)}" loading="lazy" decoding="async" />
     </button>
   `).join("");
 }
@@ -421,16 +204,21 @@ function openBag(itemSource, opener) {
   document.body.style.overflow = "hidden";
   document.body.classList.add("bag-modal-open");
   closeModal.focus({preventScroll: true});
-  baggotsTrack("baggots_product_view", {model_id: itemSource.id, model: itemSource.title, source: labItems.includes(itemSource) ? "lab" : useCases.includes(itemSource) ? "use_cases" : "catalog"});
+  baggotsTrack("baggots_product_view", {...catalogFields(itemSource), source: labItems.includes(itemSource) ? "lab" : useCases.includes(itemSource) ? "use_cases" : "catalog"});
 }
 
 function hideModal() {
-  if (!modal?.classList.contains("open") || contactDialog.open) return;
+  if (!modal?.classList.contains("open") || contactDialog.open || photoZoom?.open) return;
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = previousModalOverflow;
   document.body.classList.remove("bag-modal-open");
   currentOpenItem = null;
+  shareGeneration++;
+  try {
+    const url = new URL(location.href);
+    if (url.searchParams.has("bag")) { url.searchParams.delete("bag"); history.replaceState(null, "", url.href); }
+  } catch {}
   if (modalReturnFocus?.isConnected) modalReturnFocus.focus({preventScroll: true});
   modalReturnFocus = null;
 }
@@ -557,17 +345,17 @@ if (modalThumbs) {
     if (!thumb) return;
     if (!currentOpenItem) return;
     setModalPhoto(currentOpenItem, Number(thumb.dataset.photoIndex));
-    modalThumbs.querySelectorAll(".thumb").forEach((item) => {
-      const active = item === thumb;
-      item.classList.toggle("active", active);
-      item.setAttribute("aria-pressed", String(active));
-    });
+
   });
 }
 
 document.addEventListener("keydown", (event) => {
-  if (contactDialog.open || !modal?.classList.contains("open")) return;
+  if (contactDialog.open || photoZoom?.open || !modal?.classList.contains("open")) return;
   if (event.key === "Escape") hideModal();
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    moveGallery(event.key === "ArrowLeft" ? -1 : 1);
+  }
   if (event.key === "Tab") {
     const controls = [...modal.querySelectorAll("button:not([disabled]), a[href]")].filter(el => el.getClientRects().length);
     const first = controls[0], last = controls[controls.length - 1];
@@ -577,6 +365,93 @@ document.addEventListener("keydown", (event) => {
 });
 
 
+
+// Catalogue controls. They use the existing modal and product photos.
+document.querySelectorAll("[data-catalog-filter]").forEach(button => {
+  button.addEventListener("click", () => {
+    currentCatalogFilter = button.dataset.catalogFilter;
+    renderCards();
+    baggotsTrack("baggots_catalog_filter", {filter:currentCatalogFilter});
+  });
+});
+
+function moveGallery(delta) {
+  if (!currentOpenItem || currentOpenItem.photos.length < 2) return;
+  const count = currentOpenItem.photos.length;
+  setModalPhoto(currentOpenItem, (currentPhotoIndex + delta + count) % count);
+}
+document.getElementById("galleryPrev").addEventListener("click", () => moveGallery(-1));
+document.getElementById("galleryNext").addEventListener("click", () => moveGallery(1));
+
+const gallery = document.getElementById("catalogGallery");
+let touchOrigin = null;
+let suppressZoomUntil = 0;
+gallery.addEventListener("touchstart", event => {
+  if (event.touches.length !== 1 || event.target.closest(".gallery-arrow")) { touchOrigin = null; return; }
+  touchOrigin = {x:event.touches[0].clientX,y:event.touches[0].clientY};
+}, {passive:true});
+gallery.addEventListener("touchend", event => {
+  if (!touchOrigin || !event.changedTouches.length) return;
+  const dx = event.changedTouches[0].clientX - touchOrigin.x;
+  const dy = event.changedTouches[0].clientY - touchOrigin.y;
+  touchOrigin = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    suppressZoomUntil = Date.now() + 400;
+    moveGallery(dx < 0 ? 1 : -1);
+  }
+}, {passive:true});
+gallery.addEventListener("touchcancel", () => { touchOrigin = null; }, {passive:true});
+document.getElementById("zoomGalleryPhoto").addEventListener("click", () => {
+  if (!currentOpenItem || Date.now() < suppressZoomUntil || photoZoom.open) return;
+  const img = document.getElementById("zoomedPhoto");
+  const src = currentOpenItem.photos[currentPhotoIndex];
+  img.removeAttribute("srcset");
+  img.removeAttribute("sizes");
+  if (optimizedImageSets[src]) { img.sizes = "95vw"; img.srcset = optimizedImageSets[src]; }
+  img.src = src;
+  img.alt = catalogPhotoAlt(currentOpenItem, currentPhotoIndex, true);
+  zoomReturnFocus = document.activeElement;
+  photoZoom.showModal();
+  baggotsTrack("baggots_photo_zoom", {...catalogFields(currentOpenItem), photo_index:currentPhotoIndex + 1});
+});
+document.getElementById("closePhotoZoom").addEventListener("click", () => photoZoom.close());
+photoZoom.addEventListener("click", event => {
+  if (event.target !== photoZoom) return;
+  const r = photoZoom.getBoundingClientRect();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) photoZoom.close();
+});
+photoZoom.addEventListener("close", () => {
+  if (zoomReturnFocus?.isConnected) zoomReturnFocus.focus({preventScroll:true});
+  zoomReturnFocus = null;
+});
+document.getElementById("shareModel").addEventListener("click", async event => {
+  if (!currentOpenItem) return;
+  const item = currentOpenItem;
+  const generation = ++shareGeneration;
+  const link = catalogItemUrl(item);
+  const trigger = event.currentTarget;
+  const copied = await catalogCopy(link, modal.querySelector(".modal-card"));
+  if (generation !== shareGeneration || currentOpenItem !== item) return;
+  const feedback = document.getElementById("shareFeedback");
+  feedback.textContent = copied ? catalogText("shared") : catalogText("shareFailed") + " " + link;
+  feedback.hidden = false;
+  trigger.focus({preventScroll:true});
+  if (copied) baggotsTrack("baggots_share_model", catalogFields(item));
+});
+
+function openSharedModel() {
+  const id = new URL(location.href).searchParams.get("bag");
+  if (!id) return;
+  const item = [...bags,...useCases,...labItems].find(source => source.id === id);
+  if (!item) return;
+  const selector = labItems.includes(item) ? "data-lab-id" : useCases.includes(item) ? "data-use-case-id" : "data-bag-id";
+  const opener = document.querySelector(`[${selector}="${item.id}"]`);
+  if (opener) {
+    opener.closest("section")?.classList.add("is-visible");
+    openBag(item, opener);
+  }
+}
+document.addEventListener("DOMContentLoaded", () => requestAnimationFrame(openSharedModel));
 
 // Soft reveal animations on scroll. No external libraries.
 document.documentElement.classList.remove("no-js");
