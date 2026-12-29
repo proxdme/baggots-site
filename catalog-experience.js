@@ -64,7 +64,7 @@ function catalogFields(item) {
 function catalogPhotoAlt(item, index, numbered = false) {
   const path = item.photos[index];
   const photoType = path?.match(/-(studio|city)\.webp$/)?.[1];
-  if (photoType && path.includes("/catalog-20261229/")) {
+  if (photoType &&  /^images\/[^/]+-(?:studio|city)\.webp$/.test(path)) {
     const baseItem = item.id.endsWith("-outdoor")
       ? bags.find(bag => bag.id === item.id.replace(/-outdoor$/, "")) || item
       : item;
