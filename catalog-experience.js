@@ -12,7 +12,7 @@
     gallery:"Фотографии модели", prev:"Предыдущее фото", next:"Следующее фото", zoom:"Увеличить фотографию",
     zoomTitle:"Фотография крупным планом", share:"Скопировать ссылку", shared:"Ссылка скопирована.", shareFailed:"Скопируй ссылку вручную:",
     archivedPrice:"Экземпляр недоступен", futurePrice:"Не в продаже",
-    features:"Особенности", details:"Характеристики",
+    features:"Особенности", details:"Характеристики", imageNote:"Каталожные кадры обработаны с ИИ; отдельные детали могут отличаться от оригинала.", studioPhoto:"студийный кадр", cityPhoto:"городской кадр",
     status:{available:"В наличии",sold:"Уже нашла хозяина",archive:"Из коллекции",coming_soon:"Скоро",prototype:"prototype",concept:"concept"},
     cta:{available:"Хочу такую",sold:"Хочу похожую",archive:"Хочу похожую",coming_soon:"Узнать о выходе",prototype:"Обсудить прототип",concept:"Обсудить идею"}
   };
@@ -28,7 +28,7 @@
     gallery:"Model photos", prev:"Previous photo", next:"Next photo", zoom:"Enlarge photo",
     zoomTitle:"Close-up photograph", share:"Copy model link", shared:"Link copied.", shareFailed:"Copy the link manually:",
     archivedPrice:"This piece is unavailable", futurePrice:"Not for sale",
-    features:"Features", details:"Details",
+    features:"Features", details:"Details", imageNote:"Catalogue images are AI-edited; some details may differ from the original item.", studioPhoto:"studio photo", cityPhoto:"city photo",
     status:{available:"Available",sold:"Found its owner",archive:"From the collection",coming_soon:"Coming soon",prototype:"Prototype",concept:"Concept"},
     cta:{available:"I want this one",sold:"I want something similar",archive:"I want something similar",coming_soon:"Ask about the release",prototype:"Discuss the prototype",concept:"Discuss the idea"}
   };
@@ -42,6 +42,7 @@ function catalogText(key) {
 }
 function catalogState(item) {
   if (!item) return "";
+  if (item.id === "denim-archive-outdoor") return "archive";
   const id = item.id.replace(/-outdoor$/, "");
   const chosen = window.BAGGOTS_CATALOG_STATUS?.[id];
   // Missing or misspelled status fails closed: never advertise an unknown item as available.
@@ -62,6 +63,13 @@ function catalogFields(item) {
 }
 function catalogPhotoAlt(item, index, numbered = false) {
   const path = item.photos[index];
+  const photoType = path?.match(/-(studio|city)\.webp$/)?.[1];
+  if (photoType && path.includes("/catalog-20261229/")) {
+    const baseItem = item.id.endsWith("-outdoor")
+      ? bags.find(bag => bag.id === item.id.replace(/-outdoor$/, "")) || item
+      : item;
+    return photoAlt(baseItem) + " — " + catalogText(photoType === "studio" ? "studioPhoto" : "cityPhoto");
+  }
   if (path?.includes("/outdoor/") && !item.id.endsWith("-outdoor")) {
     const outdoor = item.id + "-outdoor";
     const text = photoAlt(outdoor);

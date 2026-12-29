@@ -5,14 +5,14 @@
     choose: "Куда написать?", chooseText: "Выбери удобную соцсеть. Обсудим вариант.",
     copy: "Копировать название", copied: "Название скопировано.", copyFailed: "Не удалось скопировать. Название можно выделить вручную.",
     socials: "Социальные сети", top: "Наверх", wantModel: "Хочу такую: ", photo: "фото",
-    useLondon: "Открыть примеры использования London Mess", useDenim: "Открыть примеры использования Denim Pocket"
+    useLondon: "Открыть примеры использования London Mess", useDenim: "Открыть примеры использования Denim Pocket", useArchive: "Открыть архивную модель Denim"
   };
   const en = {
     want: "I want this one", discuss: "Discuss the prototype", concept: "Discuss the concept", contactCta: "Message us",
     choose: "Where shall we chat?", chooseText: "Choose your preferred social network. Let's discuss your bag.",
     copy: "Copy model name", copied: "Model name copied.", copyFailed: "Could not copy. You can select the name manually.",
     socials: "Social networks", top: "Back to top", wantModel: "I want this one: ", photo: "photo",
-    useLondon: "View London Mess in action", useDenim: "View Denim Pocket in action"
+    useLondon: "View London Mess in action", useDenim: "View Denim Pocket in action", useArchive: "View the archive denim model"
   };
   Object.assign(window.BAGGOTS_I18N.ru, {quick: ru});
   Object.assign(window.BAGGOTS_I18N.en, {quick: en});
@@ -29,9 +29,10 @@ const photoDescriptions = {
   "craft-one": ["Коричневая поясная сумка baggots Craft One с крафтовой фактурой", "Brown baggots Craft One belt bag with a craft texture"],
   "coffee-run": ["Поясная сумка baggots Coffee Run из кофейной упаковки", "baggots Coffee Run belt bag made from coffee packaging"],
   "denim-pocket": ["Джинсовая поясная сумка baggots Denim Pocket с внешним карманом", "Denim baggots Denim Pocket belt bag with an outer pocket"],
-  "denim-nomad": ["Джинсовая сумка baggots Denim Nomad с ярким геометрическим ремнём на городском фоне", "Denim baggots Denim Nomad bag with a colourful geometric strap on a city street"],
+  "denim-nomad": ["Джинсовая сумка baggots Denim Nomad с ярким геометрическим ремнём", "Denim baggots Denim Nomad bag with a colourful geometric strap"],
   "london-mess-outdoor": ["Поясная сумка baggots London Mess в реальной носке", "baggots London Mess belt bag in real-life use"],
-  "denim-pocket-outdoor": ["Джинсовая поясная сумка baggots Denim Pocket в реальной носке", "Denim baggots Denim Pocket belt bag in real-life use"],
+  "denim-pocket-outdoor": ["ИИ-визуализация носки Denim Pocket с жёлтыми молниями", "AI on-body visualization of Denim Pocket with yellow zippers"],
+  "denim-archive-outdoor": ["Архивная джинсовая сумка baggots с тёмными молниями", "Archive denim baggots bag with dark zippers"],
   "snake-bite": ["Прототип baggots Snake Bite с фактурой под змеиную кожу и жёлтыми молниями", "baggots Snake Bite prototype with snake-effect texture and yellow zippers"],
   "blue-canarinho": ["Синий прототип baggots Blue Canarinho с футбольным принтом", "Blue baggots Blue Canarinho prototype with football print"],
   "swiss-shadow": ["Чёрный прототип поясной сумки baggots Swiss Shadow", "Black baggots Swiss Shadow belt bag prototype"],

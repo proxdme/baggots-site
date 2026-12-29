@@ -16,7 +16,7 @@ const bags = [
       materials: "eco-leather, 600D Oxford fabric, polypropylene, polyester / varies by piece",
       size: "approx. 300 × 150 × 70 mm"
     },
-    photos: ["images/red-zip-1.webp", "images/red-zip-2.svg", "images/red-zip-3.svg", "images/red-zip-4.svg", "images/red-zip-5.svg"]
+    photos: ["images/catalog-20261229/red-zip-studio.webp", "images/catalog-20261229/red-zip-city.webp"]
   },
   {
     id: "kfc-goat", title: "KFC Goat",
@@ -34,7 +34,7 @@ const bags = [
       materials: "eco-leather, 600D Oxford fabric, polypropylene, polyester / varies by piece",
       size: "approx. 300 × 150 × 70 mm"
     },
-    photos: ["images/kfc-goat-1.webp", "images/kfc-goat-2.svg", "images/kfc-goat-3.svg", "images/kfc-goat-4.svg", "images/kfc-goat-5.svg"]
+    photos: ["images/catalog-20261229/kfc-goat-studio.webp", "images/catalog-20261229/kfc-goat-city.webp"]
   },
   {
     id: "mystic-pocket", title: "Mystic Pocket",
@@ -52,7 +52,7 @@ const bags = [
       materials: "eco-leather, 600D Oxford fabric, polypropylene, polyester / varies by piece",
       size: "approx. 300 × 150 × 70 mm"
     },
-    photos: ["images/mystic-pocket-1.webp", "images/mystic-pocket-2.svg", "images/mystic-pocket-3.svg", "images/mystic-pocket-4.svg", "images/mystic-pocket-5.svg"]
+    photos: ["images/catalog-20261229/mystic-pocket-studio.webp", "images/catalog-20261229/mystic-pocket-city.webp"]
   },
   {
     id: "yellow-line", title: "Yellow Line",
@@ -70,7 +70,7 @@ const bags = [
       materials: "eco-leather, 600D Oxford fabric, polypropylene, polyester / varies by piece",
       size: "approx. 300 × 150 × 70 mm"
     },
-    photos: ["images/yellow-line-1.webp", "images/yellow-line-2.svg", "images/yellow-line-3.svg", "images/yellow-line-4.svg", "images/yellow-line-5.svg"]
+    photos: ["images/catalog-20261229/yellow-line-studio.webp", "images/catalog-20261229/yellow-line-city.webp"]
   },
   {
     id: "london-mess", title: "London Mess",
@@ -88,7 +88,7 @@ const bags = [
       materials: "eco-leather, 600D Oxford fabric, polypropylene, polyester / varies by piece",
       size: "approx. 300 × 150 × 70 mm"
     },
-    photos: ["images/london-mess-1.webp", "images/london-mess-2.svg", "images/london-mess-3.svg", "images/london-mess-4.svg", "images/london-mess-5.svg", "images/outdoor/british-01.webp"]
+    photos: ["images/catalog-20261229/london-mess-studio.webp", "images/catalog-20261229/london-mess-city.webp"]
   },
   {
     id: "craft-one", title: "Craft One",
@@ -106,7 +106,7 @@ const bags = [
       materials: "eco-leather, 600D Oxford fabric, polypropylene, polyester / varies by piece",
       size: "approx. 300 × 150 × 70 mm"
     },
-    photos: ["images/craft-one-1.webp", "images/craft-one-2.svg", "images/craft-one-3.svg", "images/craft-one-4.svg", "images/craft-one-5.svg"]
+    photos: ["images/catalog-20261229/craft-one-studio.webp", "images/catalog-20261229/craft-one-city.webp"]
   },
   {
     id: "coffee-run", title: "Coffee Run",
@@ -124,7 +124,7 @@ const bags = [
       materials: "eco-leather, 600D Oxford fabric, polypropylene, polyester / varies by piece",
       size: "approx. 300 × 150 × 70 mm"
     },
-    photos: ["images/coffee-run-1.webp", "images/coffee-run-2.svg", "images/coffee-run-3.svg", "images/coffee-run-4.svg", "images/coffee-run-5.svg"]
+    photos: ["images/catalog-20261229/coffee-run-studio.webp", "images/catalog-20261229/coffee-run-city.webp"]
   },
   {
     id: "denim-pocket", title: "Denim Pocket",
@@ -142,7 +142,7 @@ const bags = [
       materials: "eco-leather, 600D Oxford fabric, polypropylene, polyester / varies by piece",
       size: "approx. 300 × 150 × 70 mm"
     },
-    photos: ["images/denim-pocket-1.webp", "images/denim-pocket-2.svg", "images/denim-pocket-3.svg", "images/denim-pocket-4.svg", "images/denim-pocket-5.svg", "images/outdoor/denim-01.webp"]
+    photos: ["images/catalog-20261229/denim-pocket-studio.webp", "images/catalog-20261229/denim-pocket-city.webp"]
   },
   {
     id: "denim-nomad", title: "Denim Nomad",
@@ -160,7 +160,7 @@ const bags = [
       materials: "denim, fabric panels, geometric-patterned strap",
       size: "on request"
     },
-    photos: ["images/denim-nomad-1.webp"]
+    photos: ["images/catalog-20261229/denim-nomad-studio.webp", "images/catalog-20261229/denim-nomad-city.webp"]
   }
 ];
 
@@ -169,29 +169,43 @@ const useCases = [
     id: "london-mess-outdoor", title: "London Mess",
     ru: {
       price: "не товарная карточка",
-      description: "London Mess в реальной носке: в руках, кросс-боди, со спины и внутри. Здесь видно масштаб, посадку и то, как сумка ведёт себя не на белом фоне, а в жизни.",
-      materials: "живые фото London Mess", size: "ракурсы, носка, детали"
+      description: "London Mess в городе: обложка художественно обработана на основе настоящего фото. В галерее — исходные фотографии посадки, внешнего вида и внутреннего отделения.",
+      materials: "обработанный кадр и исходные фото London Mess", size: "посадка, ракурсы и детали"
     },
     en: {
       price: "not a product listing",
-      description: "London Mess in real use: carried by hand, crossbody, from the back and inside. A proper look at scale, fit and how the bag behaves away from the white studio background.",
-      materials: "real-life London Mess photos", size: "fit, angles and details"
+      description: "London Mess out in the city: the cover is artistically edited from a real photograph. The gallery also includes original photos of the fit, exterior and interior.",
+      materials: "edited cover and original London Mess photos", size: "fit, angles and details"
     },
-    photos: ["images/outdoor/british-01.webp", "images/outdoor/british-02.webp", "images/outdoor/british-03.webp", "images/outdoor/british-04.webp", "images/outdoor/british-05.webp"]
+    photos: ["images/catalog-20261229/london-use.webp", "images/outdoor/british-02.webp", "images/outdoor/british-01.webp", "images/outdoor/british-03.webp"]
   },
   {
     id: "denim-pocket-outdoor", title: "Denim Pocket",
     ru: {
       price: "не товарная карточка",
-      description: "Denim Pocket в живой носке: крупный план, посадка на корпусе, детали и полезный объём. Спокойная джинсовая версия без лишнего шума, но со своим характером.",
-      materials: "живые фото Denim Pocket", size: "ракурсы, носка, детали"
+      description: "Denim Pocket с жёлтыми молниями и внешним карманом. Пример носки — ИИ-визуализация по фото изделия, не реальная фотосессия; масштаб и точную посадку уточняйте у автора.",
+      materials: "деним; визуализация посадки", size: "пример носки, не точный размер"
     },
     en: {
       price: "not a product listing",
-      description: "Denim Pocket in real life: close-ups, on-body fit, details and useful capacity. A quiet denim version with no unnecessary noise and plenty of personality.",
-      materials: "real-life Denim Pocket photos", size: "fit, angles and details"
+      description: "Denim Pocket with yellow zippers and a patch pocket. The on-body example is an AI visualization based on the product photograph, not a real photo shoot; ask the maker about exact fit and dimensions.",
+      materials: "denim; on-body visualization", size: "illustrative fit, not a size reference"
     },
-    photos: ["images/outdoor/denim-01.webp", "images/outdoor/denim-02.webp", "images/outdoor/inside-01.webp"]
+    photos: ["images/catalog-20261229/denim-use.webp", "images/catalog-20261229/denim-pocket-city.webp"]
+  },
+  {
+    id: "denim-archive-outdoor", title: "Denim / Archive",
+    ru: {
+      price: "архивная история",
+      description: "Другая, более ранняя джинсовая модель baggots с тёмными молниями. Обложка художественно обработана, в галерее — исходные фотографии носки и внутреннего отделения. Это не Denim Pocket и не Denim Nomad.",
+      materials: "джинсовая ткань; исходные фото из архива", size: "ракурсы, носка, детали"
+    },
+    en: {
+      price: "from the archive",
+      description: "A different, earlier baggots denim model with dark zippers. The cover is artistically edited; the gallery includes original photographs of the fit and interior. This is neither Denim Pocket nor Denim Nomad.",
+      materials: "denim; original archive photography", size: "fit, angles and details"
+    },
+    photos: ["images/catalog-20261229/denim-archive-use.webp", "images/outdoor/denim-02.webp", "images/outdoor/denim-01.webp", "images/outdoor/denim-03.webp"]
   }
 ];
 
@@ -210,7 +224,7 @@ const labItems = [
       materials: "snake-effect printed textile, zippers, webbing and hardware",
       size: "prototype dimensions to be confirmed"
     },
-    photos: ["images/snake-bite-1.webp", "images/snake-bite-2.webp"]
+    photos: ["images/catalog-20261229/snake-bite-studio.webp", "images/catalog-20261229/snake-bite-city.webp"]
   },
   {
     id: "blue-canarinho", title: "Blue Canarinho",
@@ -226,7 +240,7 @@ const labItems = [
       materials: "football-print textile, webbing, zippers and hardware",
       size: "prototype dimensions to be confirmed"
     },
-    photos: ["images/blue-canarinho-1.webp"]
+    photos: ["images/catalog-20261229/blue-canarinho-studio.webp", "images/catalog-20261229/blue-canarinho-city.webp"]
   },
   {
     id: "swiss-shadow", title: "Swiss Shadow",
@@ -242,7 +256,7 @@ const labItems = [
       materials: "black textile, webbing, zippers and hardware",
       size: "prototype dimensions to be confirmed"
     },
-    photos: ["images/swiss-shadow-1.webp"]
+    photos: ["images/catalog-20261229/swiss-shadow-studio.webp", "images/catalog-20261229/swiss-shadow-city.webp"]
   },
   {
     id: "baggie-line", title: "baggie",

@@ -63,3 +63,28 @@
   .photo-zoom { border-radius:16px; padding:5px; }
 }
 @media (prefers-reduced-motion:reduce) { .catalog-filter,.catalog-lab-link { transition:none; } }
+
+
+/* 2026-12-29: consistent catalogue photography; no clipping of straps. */
+.bag-card .bag-photo {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  background: #efe4d5;
+}
+.bag-card .bag-photo img {
+  display:block;
+  object-fit:contain;
+  padding:0;
+}
+#lab .lab-grid .lab-product-visual:not(.lab-product-visual--logo) {
+  aspect-ratio:4/3;
+  background:#efe4d5;
+}
+#lab .lab-grid .lab-product-visual:not(.lab-product-visual--logo) img {
+  object-fit:contain;
+  min-height:0;
+}
+.use-card--feature .use-card__image { aspect-ratio:4/5; }
+.use-card--feature .use-card__image img { object-position:center; }
+.catalog-photo-note { font-size:12px; line-height:1.55; color:#756f68; margin:4px 0 12px; }
+.catalog-photo-note[hidden] { display:none !important; }

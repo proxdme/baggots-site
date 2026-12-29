@@ -89,9 +89,10 @@ window.BAGGOTS_I18N = {
     },
     useCases: {
       title: "Примеры использования",
-      intro: "Три входа в живые фото: британец, джинса и место для будущего героя.",
-      londonText: "Первое фото — на витрине, остальные живые ракурсы внутри: кросс-боди, со спины и детали.",
-      denimText: "Первое фото — на витрине, остальные живые ракурсы внутри: на корпусе, детали и объём."
+      intro: "Городские истории: London Mess, Denim Pocket и джинсовая модель из архива.",
+      londonText: "Художественно обработанная обложка и настоящие фотографии носки и деталей.",
+      denimText: "ИИ-визуализация носки модели с жёлтыми молниями; точные размеры и посадку уточняйте у автора.",
+      archiveText: "Архивная модель с тёмными молниями: обработанная обложка и настоящие фотографии."
     },
     bags: {
       title: "Сумки",
@@ -214,9 +215,10 @@ window.BAGGOTS_I18N = {
     },
     useCases: {
       title: "Baggots in action",
-      intro: "Three doors into real-life photos: the British one, the denim one and a space reserved for the next hero.",
-      londonText: "The first photo is the cover; inside you will find real crossbody views, back views and close-up details.",
-      denimText: "The first photo is the cover; open it for on-body views, details and a better sense of volume."
+      intro: "City stories: London Mess, Denim Pocket and a denim model from the archive.",
+      londonText: "An artistically edited cover plus original wearing photographs and details.",
+      denimText: "AI on-body visualization of the model with yellow zippers; ask the maker about exact dimensions and fit.",
+      archiveText: "An archive model with dark zippers: an edited cover and original photographs."
     },
     bags: {
       title: "Bags",
